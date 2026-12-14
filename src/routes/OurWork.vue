@@ -50,7 +50,10 @@
   });
 
   function handleImageError(event, photo) {
-    event.currentTarget.src = image.getOptimisedImageFallback("ourwork-images", photo);
+    const el = event.currentTarget;
+    if (el.dataset.fallbackApplied) return;
+    el.dataset.fallbackApplied = "1";
+    el.src = image.getOptimisedImageFallback("ourwork-images", photo);
   }
 
   function openCtaEmail() {
