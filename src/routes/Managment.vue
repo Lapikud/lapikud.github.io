@@ -35,9 +35,9 @@
 
   <h2 class="mb-8 text-xl font-semibold text-black md:text-2xl">{{ text.current?.label || '' }}</h2>
 
-  <Grid min="500px">
+  <Grid min="500px" gap="gap-6 sm:gap-3">
       <template v-for="member in currentManagement" :key="member.name">
-        <div class="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-start sm:text-left">
+        <div class="flex flex-col items-center gap-3 text-center sm:flex-row sm:gap-6 sm:items-start sm:text-left">
           <div class="h-[150px] w-[150px] shrink-0">
             <picture>
               <source :srcset="image.getOptimisedImagePath('management-images', member.photo, 'webp')" type="image/webp" />
