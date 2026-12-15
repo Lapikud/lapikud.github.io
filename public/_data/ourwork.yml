@@ -6,12 +6,12 @@
     - tipilan_2026_full.png
     - tipilan.png
   url: http://tipilan.ee/
-  description: Tipilan on Eesti suurim üliõpilaste korraldatav LAN-üritus. Lapikud tagas ürituse IT-infrastruktuuri ja veebilehe toimimise.
+  description: Tipilan on Eesti suurim üliõpilaste korraldatav LAN-üritus. Lapikud tagas peale ürituse korraldamise ka ürituse IT-infrastruktuuri ja veebilehe toimimise.
 
 - title: Remondikohvik
   photo: remondikohvik.jpg
   url: https://remondikohvik.lapikud.ee/
-  description: Remondikohvik on Lapikute poolt algatatud ja korraldatud projekt, mis annab asjadele teise elu läbi parandamise. Projekt hõlmab nii ürituste korraldamist kui ka veebilehe väljatöötamist.
+  description: Remondikohvik on Lapikute projekt, mis annab läbi parandamise asjadele uue elu, olgu nendeks arvutid, riided või muud tehnikavidinad. Projekt hõlmab nii ürituste korraldamist kui ka veebilehe väljatöötamist ning uuendamist.
 
 - title: Tallinna Tehnikaülikooli Muuseumi eksponaadid
   photo: ttu_muusem_placeholder.jpg
@@ -58,7 +58,7 @@
 - title: Tallinna Tehnikaülikooli Studentlife
   photo: studentlife.jpg
   url:
-  description: Arendasime WordPressi platvormil kliendi ettenägemise järgi uue keskkonna, kus tudengid saavad blogipostitusi kirjutada/lugeda ning ka tulevaste ürituste ja organisatsioonide tegevustega kursis olla. Aegajalt viime lehel ka läbi uuendustöid. Tänaseks on portaali omanikud selle sulgenud.
+  description: Arendasime WordPressi platvormil kliendi ettenägemise järgi uue keskkonna, kus tudengid saavad blogipostitusi kirjutada/lugeda ning ka tulevaste ürituste ja organisatsioonide tegevustega kursis olla. Aegajalt viidi lehel ka läbi uuendustöid. Tänaseks on portaali omanikud selle sulgenud.
 
 - title: Eesti Üliõpilasesinduse Liit
   photo: sallivkool.jpg
@@ -74,7 +74,7 @@
 - title: Eesti Jalgratta Virtuaalmuuseum
   photo: jalgrattaveeb.jpg
   url: http://www.velomuseum.ee/
-  description:
+  description: Jalgrattamuuseumi jaoks loodud veebileht.
 
 
 - title: Meremeeste tööotsingu portaal
