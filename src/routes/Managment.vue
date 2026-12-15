@@ -37,7 +37,7 @@
 
   <Grid min="500px">
       <template v-for="member in currentManagement" :key="member.name">
-        <div class="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
+        <div class="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-start sm:text-left">
           <div class="h-[150px] w-[150px] shrink-0">
             <picture>
               <source :srcset="image.getOptimisedImagePath('management-images', member.photo, 'webp')" type="image/webp" />
@@ -48,7 +48,7 @@
               />
             </picture>
           </div>
-          <div class="flex flex-col gap-2 grow">
+          <div class="flex flex-col items-center gap-2 grow sm:items-start">
             <h3 class="text-2xl font-medium">{{ member.name }}</h3>
             <p class="text-base text-gray-700">
               {{ getLangText(member, 'role', currentLang) }} - {{ getLangText(member, 'subrole', currentLang) }}
