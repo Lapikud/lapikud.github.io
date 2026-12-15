@@ -87,9 +87,6 @@
   <Section padding="large">
     <div class="mb-22">
       <h2 class="m-0 max-w-[20ch] text-[clamp(1.9rem,4vw,3.15rem)] leading-[1.08] tracking-[-0.03em]">{{ text.portfolio?.title || "Projektid, mis räägivad enda eest." }}</h2>
-      <p class="mt-4 max-w-[62ch] leading-[1.65] text-gray-900">
-        {{ text.portfolio?.subtitle || "Igal projektil on oma lugu. Siin on valik töödest, mida meie liikmed on aastate jooksul ellu viinud." }}
-      </p>
     </div>
 
     <template v-if="featuredProject">
