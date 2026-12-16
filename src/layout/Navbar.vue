@@ -222,6 +222,8 @@ function handleResize() {
                         >
                             <img
                                 src="/assets/logo.svg"
+                                width="286"
+                                height="105"
                                 alt="Lapikud logo"
                                 class="w-auto transition-[height] duration-300"
                                 :class="scrolled ? 'h-10' : 'h-14'"
