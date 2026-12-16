@@ -392,7 +392,7 @@
   </Center>
   <Center class="my-10 px-4">
     <Button
-      class="rounded-md border-orange-500 bg-transparent max-w-full whitespace-normal px-6 sm:px-20 sm:whitespace-nowrap py-3 text-center justify-center transition-colors hover:bg-orange-500/10"
+      class="rounded-md border-orange-500 bg-transparent max-w-full whitespace-normal! px-6 sm:px-20 sm:whitespace-nowrap! py-3 text-center justify-center transition-colors hover:bg-orange-500/10"
       :onClick="() => router.navigate('/meietood')"
     >
       {{ text.partners?.moreInfo || "Rohkem infot partnerluste kohta" }}
