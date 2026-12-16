@@ -1,2 +1,4 @@
 User-agent: *
-Allow: /
+Disallow: /striim
+Disallow: /kalender
+Disallow: /calendar
