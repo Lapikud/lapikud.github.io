@@ -350,7 +350,7 @@
 <!-- Partners Section -->
 <Section>
   <div class="text-center mb-12">
-    <h2 class="text-3xl text-orange-500">
+    <h2 class="text-[clamp(1.25rem,6.5vw,1.875rem)] text-orange-500">
       {{ text.partners?.title || "Koostööpartnerid" }}
     </h2>
   </div>
