@@ -49,6 +49,13 @@
     return photos.length ? photos : project.photo ? [project.photo] : [];
   });
 
+  // width/height from `photo_sizes` in ourwork.yml, so the browser reserves space
+  // for the featured images before they load (they have no fixed-size box)
+  function featuredPhotoSize(photo) {
+    const size = featuredProject.value?.photo_sizes?.[photo];
+    return Array.isArray(size) ? { width: size[0], height: size[1] } : {};
+  }
+
   function handleImageError(event, photo) {
     const el = event.currentTarget;
     if (el.dataset.fallbackApplied) return;
@@ -100,8 +107,9 @@
               v-for="photo in featuredPhotos"
               :key="photo"
               :src="projectImageByName(photo)"
+              v-bind="featuredPhotoSize(photo)"
               :alt="projectTitle(featuredProject)"
-              class="block h-auto w-auto max-w-full object-contain object-center shadow-[0_1px_2px_rgba(13,13,13,0.05)]"
+              class="block h-auto max-w-full object-contain object-center shadow-[0_1px_2px_rgba(13,13,13,0.05)]"
               @error="(event) => handleImageError(event, photo)"
             />
           </template><template v-else>
