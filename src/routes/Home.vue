@@ -186,7 +186,7 @@
 
           <div class="flex items-center gap-4">
             <Button
-              class="border-orange-500 bg-orange-500 px-20 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300"
+              class="border-orange-500 bg-orange-500 px-10 sm:px-20 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300"
               :onClick="() => router.navigate('#kontakt')"
             >
               {{ text.aboutSection?.contact || "Kontakt" }}
@@ -335,7 +335,7 @@
           <div class="flex items-center gap-4">
             <IconArrowLeft class="arrow-accent h-12 w-12 text-orange-500 md:h-14 md:w-14" />
             <Button
-              class="border-orange-500 bg-orange-500 px-20 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300"
+              class="border-orange-500 bg-orange-500 px-10 sm:px-20 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300"
               :onClick="() => router.navigate('/tudengile')"
             >
               {{ text.whatWeDo?.contact || "Kontakt" }}
