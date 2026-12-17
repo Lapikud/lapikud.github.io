@@ -179,7 +179,7 @@
         <div class="flex flex-col items-start gap-6">
           <Button
             class="rounded-md border-3 border-orange-500 bg-transparent px-10 py-2 transition-colors hover:bg-orange-500/10"
-            :onClick="() => router.navigate('/lapikutest')"
+            :onClick="() => router.navigate('/ajalugu')"
           >
             {{ text.aboutSection?.moreInfo || "Rohkem infot" }}
           </Button>
