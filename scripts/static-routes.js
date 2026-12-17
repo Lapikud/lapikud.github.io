@@ -2,7 +2,7 @@ import { copyFile, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const SITE_URL = 'https://lapikud.ee';
+const SITE_URL = 'https://www.lapikud.ee';
 
 /**
  * Vite plugin that runs after the build:

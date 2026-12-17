@@ -3,4 +3,4 @@ Disallow: /striim
 Disallow: /kalender
 Disallow: /calendar
 
-Sitemap: https://lapikud.ee/sitemap.xml
+Sitemap: https://www.lapikud.ee/sitemap.xml
