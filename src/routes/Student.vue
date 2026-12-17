@@ -13,7 +13,7 @@
   const router = useRouter();
   const image = useImage();
   const text = usePageText("Student");
-  const joinFormUrl = "https://pilves.lapikud.ee/apps/forms/s/WXed8sbG2s45GMKGAiXCemgE";
+  const joinFormUrl = "https://pilves.lapikud.ee/apps/forms/s/kkS5RsdqL9M2JcGeMeep8gtR";
 
   const teamIcons = [IconBraces, IconWrench, IconMegaphone];
 
