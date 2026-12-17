@@ -2,9 +2,9 @@
   "hero": {
     "bgWord": "Lapikud",
     "tagline": "TalTech IT tudengite organisatsioon",
-    "title": "IT-tudeng?",
-    "emphasis": "Sul on koht siin.",
-    "description": "Lapikute põhieesmärk on ühendada IT-st ja arvutitest huvitatud tudengeid, et üheskoos tegeleda tarkvaraprojektidega ning arvutite ja nende parandamisega. Tahame anda tudengitele ülikooli kõrvalt lisakogemust ja tööl kasulikuks osutuvaid oskuseid. Teine oluline eesmärk on pakkuda tudengitele toetavat ja lõbusat seltskonda, et ülikoolis veedetud aastad oleks ikka meeldejäävad. Selleks korraldame üritusi ja veedame koos toredalt aega.",
+    "title": "IT-huviline?",
+    "emphasis": "Areneme koos.",
+    "description": "Lapikute põhieesmärgiks on IT-huvilistele tudengitele erialase lisandväärtuse loomine. Kaasame tudengeid huvitavatesse projektidesse ning anname neile võimaluse midagi reaalset oma käega ära teha. Aktiivsetel tudengitel on võimalus saada meie juures nii esimene töökogemus, tööks vajalikud oskused kui ka kontaktid ja portfoolio, et hiljem praktikale või tööle kandideerida. Teine oluline eesmärk on pakkuda tudengitele toetavat ja lõbusat seltskonda, et ülikoolis veedetud aastad oleks ikka meeldejäävad. Selleks korraldame üritusi ja veedame koos toredalt aega.",
     "cta": "Vaata, kuidas liituda",
     "aside": "või loe esmalt, mida me teeme ↓"
   },
@@ -22,7 +22,7 @@
       ],
       [
         { "text": "Tarkvaratiimis", "href": "#tarkvara" },
-        { "text": " saad tegeleda veebilehtede, mobiilirakenduste, mängude või muude huvitavate projektide arendamisega. Lisaks ka õpid muid IT-teemasid, nagu Linuxi kasutus ja serverite püsti panemine, seda läbi meie koolituste. Hea võimalus täiendada nii enda tehnilisi kui ka sotsiaalseid oskuseid, nagu tiimitöö." }
+        { "text": " saad tegeleda veebilehtede, mobiilirakenduste, mängude või muude huvitavate projektide arendamisega. Lisaks saad õpppida muid IT-teemasid, nagu Linuxi kasutus, võrgundus või serverite püsti panemine. Korraldame teemade kinnitamiseks vastavaid koolitusi. Lisaks tehniliste oskuste arendamisele on tarkvaratiim ka hea koht tiimitöö kogemuste saamisks ning juhtimis- ja esinemisoskusete arendamiseks." }
       ],
       [
         { "text": "Helpdeski meeskonnas", "href": "#helpdesk" },
@@ -42,12 +42,12 @@
   },
   "teams": {
     "kicker": "Kolm tiimi",
-    "title": "Vali, mis sind päriselt kõnetab.",
-    "subtitle": "Igal tiimil on oma fookus. Sa ei pea kõigega tegelema — liitud tiimiga, mis sobib.",
+    "title": "Vali üks või mitu!",
+    "subtitle": "Iga tiim keskendub kindlale valdkonnale. Sa ei pea kõigega tegelema, vaid liitu tiimiga, mis pakub huvi.",
     "items": [
       {
         "title": "Tarkvara",
-        "short": "Päris projektid, päris meeskond.",
+        "short": "Saa väärtuslikku tarkvaraarenduse kogemust, osaledes eri projektides",
         "about": [
           "Tarkvaratiimiga liitudes saad praktilise kogemuse tarkvara arendamisest. Selleks on meil erinevad koolitused ja projektid, millega saab liituda. Me arendame veebilehti, nagu näiteks TipiLAN, tegeleme mängude arendusega ja oleme teinud ka palju muud huvitavat, näiteks mikrokontrollereid programmeerinud.",
           "Ootame alati uusi ideid, mida võiks järgmisena teha, kuid saame ka Lapikutest väljapoolt projekte, seega tegevust jagub. Korraldame ka iga aasta programmeerimisvõistlust ASI Karikas, kus on võimalik välja mõelda programmeerimisülesandeid.",
@@ -75,7 +75,7 @@
       },
       {
         "title": "Helpdesk",
-        "short": "IT-tugi inimestele, kes seda vajavad.",
+        "short": "Aita abivajajaid välja nende tehnikaprobleemidega",
         "about": [
           "Helpdeski meeskonnaga ühinemine annab sulle võimaluse toimetada arvutite ning muu tehnikaga, nagu kõlarid või raadiod. Arvutitel tuleb diagnoosida probleem ning vajadusel see parandada. Lisaks tegeletakse jootmise, tolmupuhastuse, operatsioonisüsteemi installimise ja seadistamisega ning palju palju muuga.",
           "Helpdeski eesmärk on lahendada klientide nii arvutite kui ka muu tehnikaga seonduvaid probleeme (ja olgu mainitud, et seda kõike tudengisõbraliku hinnaga pealekauba). Suur osa tasust läheb ka tegijale, et rahakott nälga ei jääks.",
@@ -94,14 +94,14 @@
         ],
         "eventsTitle": "Korduvad üritused",
         "events": [
-          "Ava-abi tunnid campus'es",
+          "Ülespanekud linnaku peal",
           "Remondikohvik – avalik remondiüritus",
-          "IT-küsimuste ja abi sessioonid"
+          "Töötoad ja uute liikmete koolitused"
         ]
       },
       {
         "title": "Kultuur",
-        "short": "Kogukond ei püsi ise üleval.",
+        "short": "Hoia üleval kogukonna tunnet ning õpi üritusi korraldama",
         "about": [
           "Kultuuritiim ühendab enda alla ürituste korraldamise ja turundustegevuse. Kultuuritiim vastutab selle eest, et Lapikute meel oleks lahutatud ja nädal sisustatud ning et peale ülikoolis veedetud pikka ja uusi teadmisi täis päeva saaks teistega koos mõnusalt aega veeta.",
           "Näiteks oleme korraldanud videomängude LAN-e, filmiõhtuid ja seriaalide ühisvaatamisi, käinud Tallinna tunneleid avastamas, talisuplemas, ronimas, airsofti mängimas ning korraldanud pidusid, nagu pikslipidu ja vikermasetsus.",
@@ -124,7 +124,8 @@
           "LAN-id ja mänguõhtud",
           "Filmi- ja seriaalide ühisvaatamised",
           "Väljasõidud ja avastusretked",
-          "Temaatilised peod"
+          "Temaatilised peod",
+          "Töötoad ja uute liikmete koolitused"
         ]
       }
     ]

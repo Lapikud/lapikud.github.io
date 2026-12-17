@@ -2,7 +2,7 @@
   "intro": {
     "prefix": "Meie tehtud ",
     "emphasis": "tööd.",
-    "subtitle": "Valik projekte, mida meie liikmed on teostanud, veebilehtedest mobiilirakendusteni."
+    "subtitle": "Valik projekte, mida meie liikmed on teostanud alates veebilehtedest mobiilirakendusteni."
   },
   "hero": {
     "title": "Ettevõttele",
@@ -95,14 +95,14 @@
   },
   "portfolio": {
     "label": "Tehtud tööd",
-    "title": "Projektid, mis räägivad enda eest.",
-    "subtitle": "Igal projektil on oma lugu. Siin on valik töödest, mida meie liikmed on aastate jooksul ellu viinud.",
+    "title": "Projektid",
+    "subtitle": "Siin on valik projekte, mida meie liikmed on aastate jooksul ellu viinud.",
     "projectLink": "Vaata projekti",
     "featured": "Esile tõstetud",
     "placeholder": "Pilt puudub"
   },
   "cta": {
-    "title": "Alustame koostööd?",
+    "title": "Teeme koostööd?",
     "description": "Võta ühendust ja arutame, kuidas saame sinu ideed ellu viia!",
     "emailButton": "Saada e-kiri",
     "contactButton": "Kontaktandmed"
