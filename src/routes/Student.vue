@@ -177,9 +177,9 @@
     </div>
   </Section>
 
-  <Section id="liitu" class="overflow-hidden bg-orange-500" padding="large">
+  <Section id="liitu" class="overflow-clip bg-orange-500" padding="large">
     <div class="relative grid max-w-5xl items-center gap-10 lg:grid-cols-[1fr_auto]">
-      <div class="pointer-events-none select-none absolute -right-6 -top-10 text-[clamp(7rem,16vw,12rem)] leading-none italic text-black/10">
+      <div class="pointer-events-none select-none absolute right-0 lg:-right-6 -top-10 pr-[0.1em] text-[clamp(4.5rem,16vw,12rem)] leading-none italic text-black/10">
         {{ text.join?.bgWord || '' }}
       </div>
 

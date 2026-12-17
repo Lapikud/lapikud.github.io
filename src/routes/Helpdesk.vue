@@ -334,8 +334,8 @@
         <!-- Hours -->
         <div id="lahtiolekuajad" class="flex flex-col gap-3 scroll-mt-(--navbar-offset)">
           <div class="flex items-center gap-2.5">
-            <IconClock class="size-[22px] text-orange-500" aria-hidden="true" />
-            <h2 class="text-2xl font-light md:text-3xl">{{ text.hours?.title || '' }}</h2>
+            <IconClock class="size-[22px] shrink-0 text-orange-500" aria-hidden="true" />
+            <h2 class="text-xl font-light min-[360px]:text-2xl md:text-3xl">{{ text.hours?.title || '' }}</h2>
           </div>
           <p class="text-xl font-medium md:text-2xl">
             <template v-for="part in text.hours?.schedule || []" :key="part.emphasis">
@@ -350,8 +350,8 @@
         <!-- Address + buses -->
         <div class="flex flex-col gap-3">
           <div class="flex items-center gap-2.5">
-            <IconMapPin class="size-[22px] text-orange-500" aria-hidden="true" />
-            <h2 class="text-2xl font-light md:text-3xl">{{ text.location?.title || '' }}</h2>
+            <IconMapPin class="size-[22px] shrink-0 text-orange-500" aria-hidden="true" />
+            <h2 class="text-xl font-light min-[360px]:text-2xl md:text-3xl">{{ text.location?.title || '' }}</h2>
           </div>
           <p class="text-base font-bold md:text-lg">
             {{ text.location?.address || '' }}

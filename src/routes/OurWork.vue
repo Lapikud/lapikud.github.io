@@ -1,14 +1,12 @@
 <script setup>
   import { Section, Grid, Card, Button } from "../components/index.js";
   import { computed, onMounted, ref } from 'vue';
-  import { currentLang, getLangText, usePageText, useRouter, useYaml, useImage } from "../lib/index.js";
+  import { currentLang, getLangText, usePageText, useYaml, useImage } from "../lib/index.js";
 
   import IconExternalLink from "~icons/keyline-icons/square-arrow-out-up-right-two-tone";
   import IconMail from "~icons/keyline-icons/mail-two-tone";
-  import IconArrowRight from "~icons/keyline-icons/arrow-right-two-tone";
 
   // Initialize composables
-  const router = useRouter();
   const yaml = useYaml();
   const image = useImage();
   
@@ -65,10 +63,6 @@
 
   function openCtaEmail() {
     window.location.href = "mailto:lapikud@lapikud.ee";
-  }
-
-  function openCtaContact() {
-    router.navigate('/contact');
   }
 </script>
 
@@ -202,13 +196,6 @@
         >
           <IconMail class="size-4" aria-hidden="true" />
           {{ text.cta?.emailButton || "Saada e-kiri" }}
-        </Button>
-        <Button
-          :onClick="openCtaContact"
-          class="gap-2 rounded-none! border-gray-900/35! bg-transparent px-5.5 py-3 text-[0.83rem] font-semibold text-gray-900 transition-colors hover:border-gray-900 hover:bg-gray-900/6"
-        >
-          {{ text.cta?.contactButton || "Kontaktandmed" }}
-          <IconArrowRight class="size-4" aria-hidden="true" />
         </Button>
       </div>
     </div>

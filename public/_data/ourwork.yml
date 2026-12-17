@@ -42,13 +42,13 @@
 
 - title: Taksod.net Android äpp
   photo: taksod-net-android.jpg
-  url: https://play.google.com/store/apps/details?id=net.taksod.android
-  description: Androidi äpp, milles on võimalik taksofirma otsida ning läbi äpi kohe helistada ja takso tellida.
+  url:
+  description: Androidi äpp, milles oli võimalik taksofirma otsida ning läbi äpi kohe helistada ja takso tellida.
 
 - title: Taksod.net iOS äpp
   photo: taksod-net-ios.jpg
-  url:  https://itunes.apple.com/ee/app/taksod-net/id1230208509?mt=8
-  description: iOS äpp, milles on võimalik taksofirma otsida ning läbi äpi kohe helistada ja takso tellida.
+  url:
+  description: iOS äpp, milles oli võimalik taksofirma otsida ning läbi äpi kohe helistada ja takso tellida.
 
 - title: Osaluskogud Eestis
   photo: osaluskogud_eestis.jpg

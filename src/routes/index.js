@@ -15,7 +15,6 @@ const loadHome = withData(() => import('./Home.vue'), { yaml: ['/_data/partners.
 const loadStudent = () => import('./Student.vue');
 const loadHelpdesk = withData(() => import('./Helpdesk.vue'), { yaml: ['/_data/hinnakiri.yml'] });
 const loadOurWork = withData(() => import('./OurWork.vue'), { yaml: ['/_data/ourwork.yml'] });
-const loadAboutUs = () => import('./AboutUs.vue');
 const loadPohikiri = withData(() => import('./Pohikiri.vue'), { yaml: ['/_data/pohikiri.yml'] });
 const loadAjalugu = withData(() => import('./Ajalugu.vue'), { yaml: ['/_data/past_management.yml'] });
 const loadManagment = withData(() => import('./Managment.vue'), { yaml: ['/_data/management.yml'] });
@@ -29,7 +28,6 @@ export const redirects = {
   '/student': '/tudengile',
   '/ourwork': '/meietood',
   '/ettevottele': '/meietood',
-  '/aboutus': '/lapikutest',
   '/statute': '/pohikiri',
   '/history': '/ajalugu',
   '/contact': '/kontakt',
@@ -42,7 +40,6 @@ export const routes = {
   '/tudengile': loadStudent,
   '/helpdesk': loadHelpdesk,
   '/meietood': loadOurWork,
-  '/lapikutest': loadAboutUs,
   '/pohikiri': loadPohikiri,
   '/ajalugu': loadAjalugu,
   '/liikmed': loadLiikmed,
