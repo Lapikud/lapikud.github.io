@@ -398,9 +398,9 @@
       :src="publicCalendarUrl"
       :title="text.calendar?.iframeTitle || 'Lapikute ürituste kalender'"
       loading="lazy"
-      class="block h-[520px] w-full border-0 md:h-[600px]"
+      class="block h-[520px] w-full border-0 md:h-[760px]"
     ></iframe>
-    <div v-else class="h-[520px] md:h-[600px]" aria-hidden="true"></div>
+    <div v-else class="h-[520px] md:h-[760px]" aria-hidden="true"></div>
   </div>
 </Section>
 
