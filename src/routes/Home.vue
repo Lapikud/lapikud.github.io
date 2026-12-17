@@ -1,7 +1,7 @@
 <script setup>
   import {Section, Stack, Grid, Center, Image, Svg, Button} from "../components/index.js";
   import { useRouter, usePageText, useImage, useYaml, currentLocale } from "../lib/index.js";
-  import { computed, onMounted, onUnmounted, ref } from 'vue';
+  import { computed, onMounted, ref } from 'vue';
 
   import IconArrowRight from "~icons/keyline-icons/arrow-right-duotone";
   import IconArrowLeft from "~icons/keyline-icons/arrow-left-duotone";
@@ -30,18 +30,12 @@
   const PUBLIC_CALENDAR_ID = "eeaab57a44e9dccce67757d276b8f1e25d4785b69d4dd092b1237dd5571325e6@group.calendar.google.com";
 
   const calendarReady = ref(false);
-  // The month grid is unreadable on phones, so narrow screens get the agenda list
-  // (following the window as it's resized, e.g. a half-screen window made wider)
-  const narrowQuery = window.matchMedia("(max-width: 767px)");
-  const isNarrow = ref(narrowQuery.matches);
-  narrowQuery.onchange = (event) => { isNarrow.value = event.matches; };
-  onUnmounted(() => { narrowQuery.onchange = null; });
 
   const publicCalendarUrl = computed(() => {
     const params = new URLSearchParams({
       src: PUBLIC_CALENDAR_ID,
       ctz: "Europe/Tallinn",
-      mode: isNarrow.value ? "AGENDA" : "MONTH",
+      mode: "MONTH",
       showTitle: "0",
       showPrint: "0",
       showCalendars: "0",
@@ -392,15 +386,16 @@
     </p>
   </div>
 
-  <div class="mx-auto w-full max-w-5xl overflow-hidden rounded-md border-3 border-orange-500 bg-white">
+  <!-- On phones the month grid is kept 640px wide and scrolls sideways, so the days aren't squeezed -->
+  <div class="mx-auto w-full max-w-5xl overflow-x-auto overflow-y-hidden rounded-md border-3 border-orange-500 bg-white">
     <iframe
       v-if="calendarReady"
       :src="publicCalendarUrl"
       :title="text.calendar?.iframeTitle || 'Lapikute ürituste kalender'"
       loading="lazy"
-      class="block h-[520px] w-full border-0 md:h-[760px]"
+      class="block h-[520px] w-full min-w-[640px] border-0 md:h-[760px]"
     ></iframe>
-    <div v-else class="h-[520px] md:h-[760px]" aria-hidden="true"></div>
+    <div v-else class="h-[520px] min-w-[640px] md:h-[760px]" aria-hidden="true"></div>
   </div>
 </Section>
 
