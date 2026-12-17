@@ -1,7 +1,7 @@
 <script setup>
 import { onBeforeUnmount, onMounted, shallowRef, watch } from 'vue';
 import { useRouter } from './useRouter.js';
-import { redirects } from '../../routes';
+import { redirects, notFound } from '../../routes';
 
 const props = defineProps({ routes: { type: Object, required: true } });
 // Fires once the current route's component has resolved, so the layout can
@@ -11,7 +11,9 @@ const router = useRouter();
 
 // Follow legacy English route redirects and normalise the URL
 function normalizePath(path) {
-  return redirects[path] || path;
+  // Treat '/juhatus/' the same as '/juhatus'
+  const trimmed = path.length > 1 ? path.replace(/\/+$/, '') || '/' : path;
+  return redirects[trimmed] || trimmed;
 }
 
 function applyRedirect(path) {
@@ -35,7 +37,7 @@ watch(() => router.currentPath.value, (path) => {
 
 async function resolveCurrentComponent(path) {
   const request = ++routeRequest;
-  const routeEntry = props.routes[path] || props.routes['/'];
+  const routeEntry = props.routes[path] || notFound;
   if (typeof routeEntry !== 'function') {
     if (request === routeRequest) CurrentComponent.value = routeEntry || null;
   } else {

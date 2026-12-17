@@ -22,6 +22,7 @@ const loadManagment = withData(() => import('./Managment.vue'), { yaml: ['/_data
 const loadStriim = () => import('./Striim.vue');
 const loadCalendar = () => import('./Calendar.vue');
 const loadLiikmed = withData(() => import('./Liikmed.vue'), { yaml: ['/_data/members.yml'] });
+const loadNotFound = () => import('./NotFound.vue');
 
 // Redirect legacy English routes to their Estonian equivalents
 export const redirects = {
@@ -49,3 +50,6 @@ export const routes = {
   '/striim': loadStriim,
   '/kalender': loadCalendar,
 }
+
+// Rendered for any path not listed in routes
+export const notFound = loadNotFound;

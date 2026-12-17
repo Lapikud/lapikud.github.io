@@ -307,30 +307,27 @@
 
   <!-- Visit: hours + location side by side, map as the anchor -->
   <Section class="relative overflow-hidden" padding="normal">
-    <!-- Circuit decorations (whole cascade, as on the home page) -->
-    <div class="pointer-events-none absolute left-[43%] top-0 z-20 hidden -translate-x-1/2 md:block max-[1199px]:left-[73%]" aria-hidden="true">
-      <Svg
-        type="straightH"
-        class="w-[2vw] text-orange-500"
-      />
-    </div>
-    <div class="pointer-events-none absolute left-[47%] top-0 z-20 hidden -translate-x-1/2 md:block max-[1199px]:left-[77%]" aria-hidden="true">
-      <Svg
-        type="connectorHL"
-        class="w-[5vw] text-orange-500"
-      />
-    </div>
-    <div class="pointer-events-none absolute left-[48.7%] top-0 z-20 hidden -translate-x-1/2 md:block max-[1199px]:left-[78.7%]" aria-hidden="true">
-      <Svg
-        type="straightHS"
-        class="w-[2vw] text-orange-500"
-      />
-    </div>
-    <div class="pointer-events-none absolute left-1/2 top-0 z-20 hidden -translate-x-1/2 md:block max-[1199px]:left-[80%]" aria-hidden="true">
-      <Svg
-        type="mirrorHR"
-        class="w-[5vw] text-orange-500"
-      />
+    <!-- Circuit decorations (whole cascade, as on the home page).
+         --deco-u is 1vw, capped at 1% of the page content width, so on wide
+         screens the cascade stays sized and anchored to the column gap
+         (page centre) instead of drifting into the text. -->
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 z-0 hidden min-[1200px]:block"
+      style="--deco-u: min(1vw, calc(var(--page-max-width) / 100))"
+      aria-hidden="true"
+    >
+      <div class="absolute top-0 left-[calc(50%-7*var(--deco-u))] -translate-x-1/2">
+        <Svg type="straightH" class="w-[calc(2*var(--deco-u))] text-orange-500" />
+      </div>
+      <div class="absolute top-0 left-[calc(50%-3*var(--deco-u))] -translate-x-1/2">
+        <Svg type="connectorHL" class="w-[calc(5*var(--deco-u))] text-orange-500" />
+      </div>
+      <div class="absolute top-0 left-[calc(50%-1.3*var(--deco-u))] -translate-x-1/2">
+        <Svg type="straightHS" class="w-[calc(2*var(--deco-u))] text-orange-500" />
+      </div>
+      <div class="absolute top-0 left-1/2 -translate-x-1/2">
+        <Svg type="mirrorHR" class="w-[calc(5*var(--deco-u))] text-orange-500" />
+      </div>
     </div>
     <Grid :columns="2" :tabletColumns="1" :mobileColumns="1" gap="gap-8 md:gap-12" class="relative z-10 items-start md:mt-12">
       <div class="flex flex-col gap-10">

@@ -1,5 +1,5 @@
 <script setup>
-  import { onMounted, ref } from 'vue';
+  import { ref } from 'vue';
   import { Router, text } from "./lib/index.js";
   import { routes } from "./routes/index.js";
   import Navbar from "./layout/Navbar.vue";
@@ -8,17 +8,6 @@
   // Footer waits for the first page component, otherwise it paints mid-screen
   // and gets pushed down when the page arrives (large CLS on slow connections)
   const routeReady = ref(false);
-
-  // Handle redirect from 404 page (replaces inline script in index.html)
-  onMounted(() => {
-    if (typeof window !== 'undefined') {
-      const redirect = sessionStorage.redirect;
-      if (redirect && redirect !== window.location.href) {
-        window.history.replaceState(null, null, redirect);
-      }
-      delete sessionStorage.redirect;
-    }
-  });
 </script>
 
 <template>
