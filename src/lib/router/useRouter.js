@@ -23,6 +23,16 @@ export function useRouter() {
       return;
     }
 
+    // Same-page anchor: scroll to it instead of resolving against the site root
+    if (path.startsWith('#')) {
+      const target = document.getElementById(path.slice(1));
+      if (target) {
+        window.history.pushState({}, '', `${window.location.pathname}${window.location.search}${path}`);
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+      return;
+    }
+
     const url = new URL(path, window.location.origin);
     if (url.origin !== window.location.origin) {
       window.location.assign(url.href);

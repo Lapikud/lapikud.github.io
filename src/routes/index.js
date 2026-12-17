@@ -5,7 +5,6 @@ const loadHome = () => import('./Home.vue');
 const loadStudent = () => import('./Student.vue');
 const loadHelpdesk = () => import('./Helpdesk.vue');
 const loadOurWork = () => import('./OurWork.vue');
-const loadAboutUs = () => import('./AboutUs.vue');
 const loadPohikiri = () => import('./Pohikiri.vue');
 const loadAjalugu = () => import('./Ajalugu.vue');
 const loadManagment = () => import('./Managment.vue');
@@ -43,7 +42,6 @@ export const routes = {
   '/tudengile': loadStudent,
   '/helpdesk': loadHelpdesk,
   '/meietood': loadOurWork,
-  '/lapikutest': loadAboutUs,
   '/pohikiri': loadPohikiri,
   '/ajalugu': loadAjalugu,
   '/liikmed': loadLiikmed,

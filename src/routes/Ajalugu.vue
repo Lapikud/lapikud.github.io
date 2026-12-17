@@ -71,7 +71,7 @@
   <Section padding="large">
     <div class="mb-7 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
       <div>
-        <h2 class="m-0 text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.12] tracking-[-0.03em]">{{ text.history?.label || '' }}</h2>
+        <h2 class="m-0 text-[clamp(1.5rem,7.5vw,1.8rem)] md:text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.12] tracking-[-0.03em]">{{ text.history?.label || '' }}</h2>
         <p class="mt-2 text-[0.98rem] text-[rgba(13,13,13,0.62)]">{{ text.history?.hint || '' }}</p>
       </div>
     </div>

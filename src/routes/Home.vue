@@ -179,14 +179,14 @@
         <div class="flex flex-col items-start gap-6">
           <Button
             class="rounded-md border-3 border-orange-500 bg-transparent px-10 py-2 transition-colors hover:bg-orange-500/10"
-            :onClick="() => router.navigate('/lapikutest')"
+            :onClick="() => router.navigate('/ajalugu')"
           >
             {{ text.aboutSection?.moreInfo || "Rohkem infot" }}
           </Button>
 
           <div class="flex items-center gap-4">
             <Button
-              class="border-orange-500 bg-orange-500 px-20 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300"
+              class="border-orange-500 bg-orange-500 px-10 sm:px-20 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300"
               :onClick="() => router.navigate('#kontakt')"
             >
               {{ text.aboutSection?.contact || "Kontakt" }}
@@ -335,7 +335,7 @@
           <div class="flex items-center gap-4">
             <IconArrowLeft class="arrow-accent h-12 w-12 text-orange-500 md:h-14 md:w-14" />
             <Button
-              class="border-orange-500 bg-orange-500 px-20 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300"
+              class="border-orange-500 bg-orange-500 px-10 sm:px-20 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300"
               :onClick="() => router.navigate('/tudengile')"
             >
               {{ text.whatWeDo?.contact || "Kontakt" }}
@@ -350,7 +350,7 @@
 <!-- Partners Section -->
 <Section>
   <div class="text-center mb-12">
-    <h2 class="text-3xl text-orange-500">
+    <h2 class="text-[clamp(1.25rem,6.5vw,1.875rem)] text-orange-500">
       {{ text.partners?.title || "Koostööpartnerid" }}
     </h2>
   </div>
@@ -390,10 +390,10 @@
       </template>
     </template>
   </Center>
-  <Center class="m-10">
+  <Center class="my-10 px-4">
     <Button
-      class="rounded-md border-orange-500 bg-transparent px-20 py-3 transition-colors hover:bg-orange-500/10"
-      :onClick="() => router.navigate('/partners')"
+      class="rounded-md border-orange-500 bg-transparent max-w-full whitespace-normal! px-6 sm:px-20 sm:whitespace-nowrap! py-3 text-center justify-center transition-colors hover:bg-orange-500/10"
+      :onClick="() => router.navigate('/meietood')"
     >
       {{ text.partners?.moreInfo || "Rohkem infot partnerluste kohta" }}
     </Button>
