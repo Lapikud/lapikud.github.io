@@ -1,7 +1,7 @@
 <script setup>
   import {Section, Stack, Grid, Center, Image, Svg, Button} from "../components/index.js";
   import { useRouter, usePageText, useImage, useYaml, currentLocale } from "../lib/index.js";
-  import { computed, onMounted, ref } from 'vue';
+  import { computed, onMounted, onUnmounted, ref } from 'vue';
 
   import IconArrowRight from "~icons/keyline-icons/arrow-right-duotone";
   import IconArrowLeft from "~icons/keyline-icons/arrow-left-duotone";
@@ -31,13 +31,17 @@
 
   const calendarReady = ref(false);
   // The month grid is unreadable on phones, so narrow screens get the agenda list
-  const isNarrow = window.matchMedia("(max-width: 767px)").matches;
+  // (following the window as it's resized, e.g. a half-screen window made wider)
+  const narrowQuery = window.matchMedia("(max-width: 767px)");
+  const isNarrow = ref(narrowQuery.matches);
+  narrowQuery.onchange = (event) => { isNarrow.value = event.matches; };
+  onUnmounted(() => { narrowQuery.onchange = null; });
 
   const publicCalendarUrl = computed(() => {
     const params = new URLSearchParams({
       src: PUBLIC_CALENDAR_ID,
       ctz: "Europe/Tallinn",
-      mode: isNarrow ? "AGENDA" : "MONTH",
+      mode: isNarrow.value ? "AGENDA" : "MONTH",
       showTitle: "0",
       showPrint: "0",
       showCalendars: "0",
