@@ -8,8 +8,8 @@ const router = useRouter();
 
 // Follow legacy English route redirects and normalise the URL
 function normalizePath(path) {
-  // Treat '/juhatus/' the same as '/juhatus'
-  const trimmed = path.length > 1 ? path.replace(/\/+$/, '') || '/' : path;
+  // Treat '/juhatus/' and '/juhatus.html' the same as '/juhatus'
+  const trimmed = path.length > 1 ? path.replace(/\/+$/, '').replace(/\.html$/, '') || '/' : path;
   return redirects[trimmed] || trimmed;
 }
 
