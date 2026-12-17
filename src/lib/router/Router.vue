@@ -13,16 +13,17 @@ function normalizePath(path) {
   return redirects[trimmed] || trimmed;
 }
 
-function applyRedirect(path) {
-  const target = normalizePath(path);
-  if (target !== path) {
-    window.history.replaceState({}, '', target);
+// Keep ?query and #hash, so e.g. /student.html#tiimid still points to the section
+function applyRedirect({ pathname, search, hash }) {
+  const target = normalizePath(pathname);
+  if (target !== pathname) {
+    window.history.replaceState({}, '', `${target}${search}${hash}`);
   }
   return target;
 }
 
 const currentPath = shallowRef(
-  typeof window !== 'undefined' ? applyRedirect(window.location.pathname) : '/',
+  typeof window !== 'undefined' ? applyRedirect(window.location) : '/',
 );
 const CurrentComponent = shallowRef(null);
 let routeRequest = 0;
@@ -58,7 +59,7 @@ function navigate(url) {
 }
 
 const handlePopState = () => {
-  const newPath = applyRedirect(window.location.pathname);
+  const newPath = applyRedirect(window.location);
   currentPath.value = newPath;
   router.currentPath.value = newPath;
 };
