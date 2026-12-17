@@ -1,7 +1,7 @@
 <script setup>
   import {Section, Stack, Grid, Center, Image, Svg, Button} from "../components/index.js";
-  import { useRouter, usePageText, useImage, useYaml } from "../lib/index.js";
-  import { onMounted, ref } from 'vue';
+  import { useRouter, usePageText, useImage, useYaml, currentLocale } from "../lib/index.js";
+  import { computed, onMounted, ref } from 'vue';
 
   import IconArrowRight from "~icons/keyline-icons/arrow-right-duotone";
   import IconArrowLeft from "~icons/keyline-icons/arrow-left-duotone";
@@ -25,6 +25,36 @@
     eas: "svg",
     hextech_logo: "svg",
   };
+
+  // Public events calendar (the members-only one lives on /kalender)
+  const PUBLIC_CALENDAR_ID = "eeaab57a44e9dccce67757d276b8f1e25d4785b69d4dd092b1237dd5571325e6@group.calendar.google.com";
+
+  const calendarReady = ref(false);
+  // The month grid is unreadable on phones, so narrow screens get the agenda list
+  const isNarrow = window.matchMedia("(max-width: 767px)").matches;
+
+  const publicCalendarUrl = computed(() => {
+    const params = new URLSearchParams({
+      src: PUBLIC_CALENDAR_ID,
+      ctz: "Europe/Tallinn",
+      mode: isNarrow ? "AGENDA" : "MONTH",
+      showTitle: "0",
+      showPrint: "0",
+      showCalendars: "0",
+      showTz: "0",
+      wkst: "2",
+      hl: currentLocale.value,
+    });
+    return `https://calendar.google.com/calendar/embed?${params}`;
+  });
+
+  // Google's calendar embed is over a megabyte of scripts, so add it once the browser
+  // is idle (or after 2 s at the latest) instead of during the page's first load
+  onMounted(() => {
+    const showCalendar = () => { calendarReady.value = true; };
+    if (window.requestIdleCallback) window.requestIdleCallback(showCalendar, { timeout: 2000 });
+    else setTimeout(showCalendar, 1000);
+  });
 
   function getPartnerLogoPath(name) {
     if (!name) return "";
@@ -346,6 +376,32 @@
     </div>
   </Grid>
 </Section>
+
+<!-- Events calendar -->
+<Section id="uritused">
+  <div class="mb-10 text-center space-y-3">
+    <h2 class="text-3xl text-orange-500">
+      {{ text.calendar?.title || "Tulevased üritused" }}
+    </h2>
+    <p class="text-base mx-auto max-w-[60ch]">
+      {{ text.calendar?.description || "Koolitused, töötoad ja muud Lapikute üritused, kuhu on kõik oodatud." }}
+    </p>
+  </div>
+
+  <div class="mx-auto w-full max-w-5xl overflow-hidden rounded-md border-3 border-orange-500 bg-white">
+    <iframe
+      v-if="calendarReady"
+      :src="publicCalendarUrl"
+      :title="text.calendar?.iframeTitle || 'Lapikute ürituste kalender'"
+      loading="lazy"
+      class="block h-[520px] w-full border-0 md:h-[600px]"
+    ></iframe>
+    <div v-else class="h-[520px] md:h-[600px]" aria-hidden="true"></div>
+  </div>
+</Section>
+
+<!-- Spacer-->
+<Section bg="bg-orange-500" class="h-3"/>
 
 <!-- Partners Section -->
 <Section>
