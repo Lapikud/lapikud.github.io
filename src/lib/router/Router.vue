@@ -1,23 +1,24 @@
 <script setup>
-import { onBeforeUnmount, onMounted, shallowRef, watch } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, shallowRef, watch } from 'vue';
 import { useRouter } from './useRouter.js';
-import { redirects, notFound } from '../../routes';
+import { notFound } from '../../routes';
+import { resolveRedirect, scrollToHash } from './redirect.js';
 
 const props = defineProps({ routes: { type: Object, required: true } });
 const router = useRouter();
 
-// Follow legacy English route redirects and normalise the URL
+// Follow old-address redirects and normalise the URL
 function normalizePath(path) {
-  // Treat '/juhatus/' and '/juhatus.html' the same as '/juhatus'
-  const trimmed = path.length > 1 ? path.replace(/\/+$/, '').replace(/\.html$/, '') || '/' : path;
-  return redirects[trimmed] || trimmed;
+  return resolveRedirect(path).path;
 }
 
-// Keep ?query and #hash, so e.g. /student.html#tiimid still points to the section
+// Keep ?query and #hash, so e.g. /student.html#tiimid still points to the section.
+// A redirect's own section (e.g. /contact -> /#kontakt) is used when the URL has none.
 function applyRedirect({ pathname, search, hash }) {
-  const target = normalizePath(pathname);
-  if (target !== pathname) {
-    window.history.replaceState({}, '', `${target}${search}${hash}`);
+  const { path: target, hash: targetHash } = resolveRedirect(pathname);
+  const newHash = hash || targetHash;
+  if (target !== pathname || newHash !== hash) {
+    window.history.replaceState({}, '', `${target}${search}${newHash}`);
   }
   return target;
 }
@@ -43,14 +44,20 @@ async function resolveCurrentComponent(path) {
 
   try {
     const module = await routeEntry();
-    if (request === routeRequest) CurrentComponent.value = module?.default || null;
+    if (request !== routeRequest) return;
+    CurrentComponent.value = module?.default || null;
+    // Wait until the new page is drawn, then go to the #section in the URL
+    await nextTick();
+    if (request === routeRequest) scrollToHash(window.location.hash);
   } catch {
     if (request === routeRequest) CurrentComponent.value = null;
   }
 }
 
 function navigate(url) {
-  url.pathname = normalizePath(url.pathname);
+  const { path, hash } = resolveRedirect(url.pathname);
+  url.pathname = path;
+  if (!url.hash) url.hash = hash;
   window.history.pushState({}, '', `${url.pathname}${url.search}${url.hash}`);
   window.scrollTo(0, 0);
   currentPath.value = url.pathname;
