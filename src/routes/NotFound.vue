@@ -1,8 +1,7 @@
 <script setup>
   import { Section, Button } from "../components/index.js";
-  import { useRouter, usePageText } from "../lib/index.js";
+  import { usePageText } from "../lib/index.js";
 
-  const router = useRouter();
   const text = usePageText("NotFound");
 </script>
 
@@ -15,7 +14,7 @@
       <p class="mb-10 max-w-2xl text-base leading-8 text-black/60">{{ text.description || '' }}</p>
       <Button
         class="w-fit rounded-lg border-orange-500 bg-orange-500 px-3 py-2 text-gray-900 transition-colors hover:border-orange-300 hover:bg-orange-300"
-        :onClick="() => router.navigate('/')"
+        href="/"
       >
         {{ text.home || "Tagasi avalehele" }}
       </Button>

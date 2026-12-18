@@ -61,9 +61,6 @@
     el.src = image.getOptimisedImageFallback("ourwork-images", photo);
   }
 
-  function openCtaEmail() {
-    window.location.href = "mailto:lapikud@lapikud.ee";
-  }
 </script>
 
 <template>
@@ -191,7 +188,7 @@
 
       <div class="flex flex-wrap items-center gap-3">
         <Button
-          :onClick="openCtaEmail"
+          href="mailto:lapikud@lapikud.ee"
           class="gap-2 rounded-none! border-gray-900! bg-gray-900 px-5.5 py-3 text-[0.83rem] font-semibold text-white transition-colors hover:border-gray-800 hover:bg-gray-800"
         >
           <IconMail class="size-4" aria-hidden="true" />

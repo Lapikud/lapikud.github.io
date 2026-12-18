@@ -1,12 +1,11 @@
 <script setup>
   import {Section, Stack, Grid, Center, Image, Svg, Button} from "../components/index.js";
-  import { useRouter, usePageText, useImage, useYaml, currentLocale } from "../lib/index.js";
+  import { followLink, usePageText, useImage, useYaml, currentLocale } from "../lib/index.js";
   import { computed, onMounted, ref } from 'vue';
 
   import IconArrowRight from "~icons/keyline-icons/arrow-right-duotone";
 
   // Initialize composables
-  const router = useRouter();
   const image = useImage();
   const yaml = useYaml();
   
@@ -61,14 +60,6 @@
     { key: "company", dir: "ettevottele", href: "/meietood", image: "company_temp", position: "object-[center_25%]", title: "Ettevõttele", link: "Meie tööd" },
   ];
 
-  // Cards are real links: route a plain left click in the app, but leave Ctrl/Cmd/Shift/Alt
-  // clicks to the browser so they can still open the page in a new tab or window
-  function openService(event, href) {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    router.navigate(href);
-  }
-
   function getPartnerLogoPath(name) {
     if (!name) return "";
     if (name.includes(".")) return `/assets/partners/${name}`;
@@ -119,7 +110,7 @@
           </p>
           <Button
             class="rounded-lg border-orange-500 bg-orange-500 px-3 py-2 text-gray-900 transition-colors hover:border-orange-300 hover:bg-orange-300"
-            :onClick="() => router.navigate('/tudengile')"
+            href="/tudengile"
           >
             {{ text.hero?.joinButton || "Liitu LAPikutega!" }}
           </Button>
@@ -139,7 +130,7 @@
       :key="service.key"
       :href="service.href"
       :class="['service-card group flex flex-col overflow-hidden rounded-lg border-2 border-gray-900 bg-gray-900 text-white no-underline transition-colors duration-200 hover:border-orange-500 focus-visible:border-orange-500', service.wide && 'md:order-first md:col-span-2 lg:order-none lg:col-span-1']"
-      @click="(event) => openService(event, service.href)"
+      @click="(event) => followLink(event, service.href)"
     >
       <div class="terminal flex items-center bg-gray-900 px-3 py-2.5 text-sm text-white/85" aria-hidden="true">
         <span class="terminal-prompt service-cursor">cd {{ service.dir }}/</span>
@@ -203,13 +194,13 @@
         <div class="flex flex-wrap items-center gap-3">
           <Button
             class="rounded-md border-3 border-orange-500 bg-orange-500 px-4 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300 max-sm:text-sm sm:px-6"
-            :onClick="() => router.navigate('#kontakt')"
+            href="#kontakt"
           >
             {{ text.aboutSection?.contact || "Kontakt" }}
           </Button>
           <Button
             class="rounded-md border-3 border-orange-500 bg-transparent px-4 py-2 transition-colors hover:bg-orange-500/10 max-sm:text-sm sm:px-6"
-            :onClick="() => router.navigate('/ajalugu')"
+            href="/ajalugu"
           >
             {{ text.aboutSection?.moreInfo || "Loe meie ajaloost" }}
           </Button>
@@ -347,13 +338,13 @@
         <div class="flex flex-wrap items-center justify-end gap-3">
           <Button
             class="rounded-md border-3 border-orange-500 bg-transparent px-4 py-2 transition-colors hover:bg-orange-500/10 max-sm:text-sm sm:px-6"
-            :onClick="() => router.navigate('/meietood')"
+            href="/meietood"
           >
             {{ text.whatWeDo?.moreInfo || "Vaata meie projekte" }}
           </Button>
           <Button
             class="rounded-md border-3 border-orange-500 bg-orange-500 px-4 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300 max-sm:text-sm sm:px-6"
-            :onClick="() => router.navigate('/tudengile')"
+            href="/tudengile"
           >
             {{ text.whatWeDo?.contact || "Kontakt" }}
           </Button>
