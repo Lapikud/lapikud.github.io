@@ -9,17 +9,20 @@
 		"student": {
 			"title": "Tudengile",
 			"description": "Tule arenda oma oskuseid ja saa ägedaid sõpru! Omanda praktilist kogemust reaalsetest projektidest.",
-			"imageAlt": "Tudengile pilt"
+			"imageAlt": "Lapikute diagnostika koolitus",
+			"link": "Liitu meiega"
 		},
 		"helpdesk": {
 			"title": "Helpdesk",
 			"description": "HELPDESK on MTÜ Lapikute poolt pakutav arvutiabiteenus. Teenus on suunatud tudengitele, õppejõududele ning kõikidele huvilistele.",
-			"imageAlt": "Helpdeski pilt"
+			"imageAlt": "Lapikud Helpdeski boksis",
+			"link": "Hinnad ja lahtiolekuajad"
 		},
 		"company": {
 			"title": "Ettevõttele",
 			"description": "Aitame sinu ideed ellu viia! Meie kogenud tudengid on valmis teie projekte realiseerima.",
-			"imageAlt": "Ettevõttele pilt"
+			"imageAlt": "Ettevõttele pilt",
+			"link": "Meie tööd"
 		}
 	},
 	"aboutSection": {
