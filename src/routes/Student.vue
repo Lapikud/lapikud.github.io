@@ -20,10 +20,6 @@
     document.getElementById("liitu")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const scrollToUnderHero = () => {
-    document.getElementById("tiimid")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
   const teamSections = computed(() => (text.value.teams?.items || []).map((team, index) => ({
     ...team,
     icon: teamIcons[index % teamIcons.length],
@@ -60,7 +56,6 @@
             <Button :onClick="scrollToJoin" class="border-transparent bg-orange-500 px-8 py-3 text-sm font-semibold text-white hover:opacity-90">
               {{ text.hero?.cta || '' }}
             </Button>
-            <a href="#tiimid" @click.prevent="scrollToUnderHero" class="text-sm text-white/75">{{ text.hero?.aside || '' }}</a>
           </div>
         </div>
       </div>
