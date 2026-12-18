@@ -4,6 +4,9 @@ import { useRouter } from './useRouter.js';
 import { redirects, notFound } from '../../routes';
 
 const props = defineProps({ routes: { type: Object, required: true } });
+// Fires once the current route's component has resolved, so the layout can
+// hold back content below it (e.g. the footer) and avoid a layout shift
+const emit = defineEmits(['ready']);
 const router = useRouter();
 
 // Follow legacy English route redirects and normalise the URL
@@ -37,15 +40,15 @@ async function resolveCurrentComponent(path) {
   const routeEntry = props.routes[path] || notFound;
   if (typeof routeEntry !== 'function') {
     if (request === routeRequest) CurrentComponent.value = routeEntry || null;
-    return;
+  } else {
+    try {
+      const module = await routeEntry();
+      if (request === routeRequest) CurrentComponent.value = module?.default || null;
+    } catch {
+      if (request === routeRequest) CurrentComponent.value = null;
+    }
   }
-
-  try {
-    const module = await routeEntry();
-    if (request === routeRequest) CurrentComponent.value = module?.default || null;
-  } catch {
-    if (request === routeRequest) CurrentComponent.value = null;
-  }
+  if (request === routeRequest) emit('ready');
 }
 
 function navigate(url) {
