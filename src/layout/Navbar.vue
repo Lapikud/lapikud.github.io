@@ -1,7 +1,7 @@
 <script setup>
 import { Container, Dropdown, Stack } from "../components/index.js";
 import {
-    navigate,
+    followLink,
     getPath,
     text,
 } from "../lib/index.js";
@@ -113,8 +113,8 @@ const eventsItems = computed(() => [
     },
 ]);
 
-function handleNavSelect(item) {
-    handleNavigation(item.href, { external: item.external });
+function handleNavSelect(item, event) {
+    handleNavigation(event, item.href, { external: item.external });
 }
 
 // Update currentPath when navigation occurs
@@ -187,8 +187,14 @@ function closeMobileMenu() {
     }, 300);
 }
 
-function handleNavigation(path, options = {}) {
-    navigate(path, options);
+// Menu items are real links: the app routes a plain left click itself, every other click
+// (Ctrl/Cmd/Shift/Alt, middle click) is left to the browser to open a new tab or window
+function handleNavigation(event, path, options = {}) {
+    if (options.external) {
+        closeMobileMenu();
+        return;
+    }
+    if (!followLink(event, path)) return;
     currentPath.value = getPath();
     closeMobileMenu();
 }
@@ -214,10 +220,10 @@ function handleResize() {
                         class="flex items-center gap-4 transition-[height] duration-300"
                         :class="scrolled ? 'h-16' : 'h-(--navbar-offset)'"
                     >
-                        <button
-                            type="button"
+                        <a
+                            href="/"
                             class="nav-logo"
-                            @click="handleNavigation('/')"
+                            @click="handleNavigation($event, '/')"
                             aria-label="Avaleht"
                         >
                             <img
@@ -228,7 +234,7 @@ function handleResize() {
                                 class="w-auto transition-[height] duration-300"
                                 :class="scrolled ? 'h-10' : 'h-14'"
                             />
-                        </button>
+                        </a>
 
                         <div class="ml-auto flex w-full items-center justify-end md:w-auto">
                             <nav class="z-10 hidden items-center gap-1 justify-end text-lg md:flex">
@@ -246,32 +252,32 @@ function handleResize() {
                                     :onSelect="handleNavSelect"
                                 />
 
-                                <button
-                                    type="button"
+                                <a
+                                    href="/meietood"
                                     class="nav-link"
                                     :class="{ 'nav-link-active': isCurrent('/meietood') }"
-                                    @click="handleNavigation('/meietood')"
+                                    @click="handleNavigation($event, '/meietood')"
                                 >
                                     {{ text.ourwork }}
-                                </button>
+                                </a>
 
-                                <button
-                                    type="button"
+                                <a
+                                    href="/helpdesk"
                                     class="nav-link"
                                     :class="{ 'nav-link-active': isCurrent('/helpdesk') }"
-                                    @click="handleNavigation('/helpdesk')"
+                                    @click="handleNavigation($event, '/helpdesk')"
                                 >
                                     {{ text.helpdesk }}
-                                </button>
+                                </a>
 
-                                <button
-                                    type="button"
+                                <a
+                                    href="#kontakt"
                                     class="nav-link"
                                     :class="{ 'nav-link-active': isCurrent('/kontakt') || isCurrent('/contact') }"
-                                    @click="handleNavigation('#kontakt')"
+                                    @click="handleNavigation($event, '#kontakt')"
                                 >
                                     {{ text.contact }}
-                                </button>
+                                </a>
                             </nav>
 
                             <button
@@ -301,135 +307,143 @@ function handleResize() {
                         class="menu-item menu-category px-3 pb-1 pt-2 text-sm font-bold tracking-widest uppercase text-orange-500"
                         style="animation-delay: 0ms"
                     >{{ text.about }}</h3>
-                    <button
-                        type="button"
+                    <a
+                        href="/tudengile"
                         class="menu-item menu-row"
                         :class="{ 'menu-row-active': isCurrent('/tudengile') }"
                         style="animation-delay: 50ms"
-                        @click="handleNavigation('/tudengile')"
+                        @click="handleNavigation($event, '/tudengile')"
                     >
                         <IconBot class="size-5" />
                         {{ text.aboutPages.students }}
-                    </button>
-                    <button
-                        type="button"
+                    </a>
+                    <a
+                        href="/ajalugu"
                         class="menu-item menu-row"
                         :class="{ 'menu-row-active': isCurrent('/ajalugu') }"
                         style="animation-delay: 100ms"
-                        @click="handleNavigation('/ajalugu')"
+                        @click="handleNavigation($event, '/ajalugu')"
                     >
                         <IconHistory class="size-5" />
                         {{ text.aboutPages.ajalugu }}
-                    </button>
-                    <button
-                        type="button"
+                    </a>
+                    <a
+                        href="/liikmed"
                         class="menu-item menu-row"
                         :class="{ 'menu-row-active': isCurrent('/liikmed') }"
                         style="animation-delay: 150ms"
-                        @click="handleNavigation('/liikmed')"
+                        @click="handleNavigation($event, '/liikmed')"
                     >
                         <IconUsers class="size-5" />
                         {{ text.aboutPages.members }}
-                    </button>
-                    <button
-                        type="button"
+                    </a>
+                    <a
+                        href="/juhatus"
                         class="menu-item menu-row"
                         :class="{ 'menu-row-active': isCurrent('/juhatus') }"
                         style="animation-delay: 200ms"
-                        @click="handleNavigation('/juhatus')"
+                        @click="handleNavigation($event, '/juhatus')"
                     >
                         <IconPodium class="size-5" />
                         {{ text.aboutPages.board }}
-                    </button>
-                    <button
-                        type="button"
+                    </a>
+                    <a
+                        href="/pohikiri"
                         class="menu-item menu-row"
                         :class="{ 'menu-row-active': isCurrent('/pohikiri') }"
                         style="animation-delay: 250ms"
-                        @click="handleNavigation('/pohikiri')"
+                        @click="handleNavigation($event, '/pohikiri')"
                     >
                         <IconFileText class="size-5" />
                         {{ text.aboutPages.pohikiri }}
-                    </button>
+                    </a>
 
                     <!-- Events Section -->
                     <h3
                         class="menu-item menu-category px-3 pb-1 pt-3 text-sm font-bold tracking-widest uppercase text-orange-500"
                         style="animation-delay: 250ms"
                     >{{ text.events }}</h3>
-                    <button
-                        type="button"
+                    <a
+                        href="https://asikarikas.ee/"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         class="menu-item menu-row"
                         style="animation-delay: 300ms"
-                        @click="handleNavigation('https://asikarikas.ee/', { external: true })"
+                        @click="handleNavigation($event, 'https://asikarikas.ee/', { external: true })"
                     >
                         <IconTrophy class="size-5" aria-hidden="true" />
                         <span class="menu-row-label">ASI Karikas</span>
                         <IconExternalLink class="size-4" aria-hidden="true" />
-                    </button>
-                    <button
-                        type="button"
+                    </a>
+                    <a
+                        href="https://remondikohvik.lapikud.ee/"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         class="menu-item menu-row"
                         style="animation-delay: 350ms"
-                        @click="handleNavigation('https://remondikohvik.lapikud.ee/', { external: true })"
+                        @click="handleNavigation($event, 'https://remondikohvik.lapikud.ee/', { external: true })"
                     >
                         <IconCoffee class="size-5" aria-hidden="true" />
                         <span class="menu-row-label">{{ text.eventsPages.repair }}</span>
                         <IconExternalLink class="size-4" aria-hidden="true" />
-                    </button>
-                    <button
-                        type="button"
+                    </a>
+                    <a
+                        href="https://tipilan.ee/"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         class="menu-item menu-row"
                         style="animation-delay: 400ms"
-                        @click="handleNavigation('https://tipilan.ee/', { external: true })"
+                        @click="handleNavigation($event, 'https://tipilan.ee/', { external: true })"
                     >
                         <IconGamepad class="size-5" aria-hidden="true" />
                         <span class="menu-row-label">{{ text.eventsPages.tipilan }}</span>
                         <IconExternalLink class="size-4" aria-hidden="true" />
-                    </button>
-                    <button
-                        type="button"
+                    </a>
+                    <a
+                        href="https://dev102.lapikud.ee/"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         class="menu-item menu-row"
                         style="animation-delay: 450ms"
-                        @click="handleNavigation('https://dev102.lapikud.ee/', { external: true })"
+                        @click="handleNavigation($event, 'https://dev102.lapikud.ee/', { external: true })"
                     >
                         <IconBug class="size-5" aria-hidden="true" />
                         <span class="menu-row-label">~#DEV:"102";</span>
                         <IconExternalLink class="size-4" aria-hidden="true" />
-                    </button>
+                    </a>
 
                     <!-- Direct Links (separate from the categories above) -->
                     <div
                         class="menu-item mx-3 my-2 border-t border-white/10"
                         style="animation-delay: 500ms"
                     ></div>
-                    <button
-                        type="button"
+                    <a
+                        href="/meietood"
                         class="menu-item menu-row"
                         :class="{ 'menu-row-active': isCurrent('/meietood') }"
                         style="animation-delay: 525ms"
-                        @click="handleNavigation('/meietood')"
+                        @click="handleNavigation($event, '/meietood')"
                     >
                         {{ text.ourwork }}
-                    </button>
-                    <button
-                        type="button"
+                    </a>
+                    <a
+                        href="/helpdesk"
                         class="menu-item menu-row"
                         :class="{ 'menu-row-active': isCurrent('/helpdesk') }"
                         style="animation-delay: 550ms"
-                        @click="handleNavigation('/helpdesk')"
+                        @click="handleNavigation($event, '/helpdesk')"
                     >
                         {{ text.helpdesk }}
-                    </button>
-                    <button
-                        type="button"
+                    </a>
+                    <a
+                        href="#kontakt"
                         class="menu-item menu-row"
                         :class="{ 'menu-row-active': isCurrent('/kontakt') || isCurrent('/contact') }"
                         style="animation-delay: 600ms"
-                        @click="handleNavigation('#kontakt')"
+                        @click="handleNavigation($event, '#kontakt')"
                     >
                         {{ text.contact }}
-                    </button>
+                    </a>
                 </Stack>
             </div>
         </div>
@@ -437,11 +451,12 @@ function handleResize() {
 </template>
 
 <style scoped>
-  /* Logo button */
+  /* Logo link */
   .nav-logo {
     display: inline-flex;
     align-items: center;
     padding: 0.25rem 0;
+    text-decoration: none;
     background: none;
     border: 0;
     cursor: pointer;
@@ -461,6 +476,7 @@ function handleResize() {
     padding: 0.5rem 0.75rem;
     color: rgb(255 255 255 / 0.75);
     font: inherit;
+    text-decoration: none;
     cursor: pointer;
     background: none;
     border: 0;
@@ -581,6 +597,7 @@ function handleResize() {
     font: inherit;
     font-size: 1.125rem;
     text-align: left;
+    text-decoration: none;
     cursor: pointer;
     background: none;
     border: 0;
