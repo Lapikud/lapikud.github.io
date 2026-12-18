@@ -133,7 +133,7 @@
       @click="(event) => followLink(event, service.href)"
     >
       <div class="terminal flex items-center bg-gray-900 px-3 py-2.5 text-sm text-white/85" aria-hidden="true">
-        <span class="terminal-prompt service-cursor">cd {{ service.dir }}/</span>
+        <span class="terminal-prompt service-cursor">{{ service.dir }}/</span>
       </div>
 
       <div class="aspect-[16/10] overflow-hidden bg-gray-900">
