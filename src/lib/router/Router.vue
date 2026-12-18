@@ -5,6 +5,9 @@ import { notFound } from '../../routes';
 import { resolveRedirect, scrollToHash } from './redirect.js';
 
 const props = defineProps({ routes: { type: Object, required: true } });
+// Fires once the current route's component has resolved, so the layout can
+// hold back content below it (e.g. the footer) and avoid a layout shift
+const emit = defineEmits(['ready']);
 const router = useRouter();
 
 // Follow old-address redirects and normalise the URL
@@ -39,19 +42,20 @@ async function resolveCurrentComponent(path) {
   const routeEntry = props.routes[path] || notFound;
   if (typeof routeEntry !== 'function') {
     if (request === routeRequest) CurrentComponent.value = routeEntry || null;
-    return;
+  } else {
+    try {
+      const module = await routeEntry();
+      if (request === routeRequest) CurrentComponent.value = module?.default || null;
+    } catch {
+      if (request === routeRequest) CurrentComponent.value = null;
+    }
   }
-
-  try {
-    const module = await routeEntry();
-    if (request !== routeRequest) return;
-    CurrentComponent.value = module?.default || null;
-    // Wait until the new page is drawn, then go to the #section in the URL
-    await nextTick();
-    if (request === routeRequest) scrollToHash(window.location.hash);
-  } catch {
-    if (request === routeRequest) CurrentComponent.value = null;
-  }
+  if (request !== routeRequest) return;
+  emit('ready');
+  // Wait until the new page (and the footer, which waits for 'ready') is drawn,
+  // then go to the #section in the URL
+  await nextTick();
+  if (request === routeRequest) scrollToHash(window.location.hash);
 }
 
 function navigate(url) {
