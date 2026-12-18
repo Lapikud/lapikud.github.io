@@ -1,6 +1,7 @@
 <script setup>
 import { onBeforeUnmount, onMounted, shallowRef, watch } from 'vue';
 import { useRouter } from './useRouter.js';
+import { applyPageMeta } from './pageMeta.js';
 import { redirects, notFound } from '../../routes';
 
 const props = defineProps({ routes: { type: Object, required: true } });
@@ -37,6 +38,7 @@ watch(() => router.currentPath.value, (path) => {
 
 async function resolveCurrentComponent(path) {
   const request = ++routeRequest;
+  applyPageMeta(props.routes[path] ? path : null);
   const routeEntry = props.routes[path] || notFound;
   if (typeof routeEntry !== 'function') {
     if (request === routeRequest) CurrentComponent.value = routeEntry || null;
