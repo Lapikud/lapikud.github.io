@@ -71,30 +71,6 @@
     </div>
   </Section>
 
-  <Section class="bg-gray-900" padding="large">
-    <div class="max-w-3xl">
-      <h2 class="mb-8 text-[clamp(2rem,4vw,3rem)] leading-tight font-medium text-white">
-        {{ text.activities?.title || '' }}
-      </h2>
-      <div class="flex flex-col gap-6">
-        <template v-for="(paragraph, i) in text.activities?.paragraphs || []" :key="i">
-          <p class="text-base leading-8 text-white/85">
-            <template v-for="(segment, j) in paragraph" :key="j">
-              <a
-                v-if="segment.href"
-                :href="segment.href"
-                class="font-medium text-orange-400 underline-offset-4 hover:underline"
-              >{{ segment.text }}</a>
-              <template v-else>{{ segment.text }}</template>
-            </template>
-          </p>
-        </template>
-      </div>
-    </div>
-  </Section>
-
-  <div class="mx-(--page-padding-inline) border-t border-orange-500/30"></div>
-
   <Section id="tiimid" class="bg-white" padding="large">
     <div class="mb-14">
       <p class="mb-3 text-xs font-semibold uppercase tracking-[0.13em] text-orange-500">{{ text.teams?.kicker || '' }}</p>
