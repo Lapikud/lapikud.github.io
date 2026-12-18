@@ -380,9 +380,6 @@
   </div>
 </Section>
 
-<!-- Spacer-->
-<Section bg="bg-orange-500" class="h-3"/>
-
 <!-- Partners Section -->
 <Section>
   <div class="text-center mb-12">
