@@ -1,0 +1,103 @@
+{
+  "hero": {
+    "bgWord": "Lapikud",
+    "tagline": "TalTech IT tudengite organisatsioon",
+    "title": "IT-huviline?",
+    "emphasis": "Areneme koos.",
+    "description": "Lapikute põhieesmärgiks on IT-huvilistele tudengitele erialase lisandväärtuse loomine. Kaasame tudengeid huvitavatesse projektidesse ning anname neile võimaluse midagi reaalset oma käega ära teha. Aktiivsetel tudengitel on võimalus saada meie juures nii esimene töökogemus, tööks vajalikud oskused kui ka kontaktid ja portfoolio, et hiljem praktikale või tööle kandideerida. Teine oluline eesmärk on pakkuda tudengitele toetavat ja lõbusat seltskonda, et ülikoolis veedetud aastad oleks ikka meeldejäävad.",
+    "cta": "Vaata, kuidas liituda"
+  },
+  "teams": {
+    "kicker": "Kolm tiimi",
+    "title": "Vali üks või mitu!",
+    "subtitle": "Iga tiim keskendub kindlale valdkonnale. Sa ei pea kõigega tegelema, vaid liitu tiimiga, mis pakub huvi.",
+    "items": [
+      {
+        "title": "Tarkvara",
+        "short": "Saa väärtuslikku tarkvaraarenduse kogemust, osaledes eri projektides",
+        "about": [
+          "Tarkvaratiimiga liitudes saad praktilise kogemuse tarkvara arendamisest. Selleks on meil erinevad koolitused ja projektid, millega saab liituda.",
+          "Ootame alati uusi ideid, mida võiks järgmisena teha, kuid saame ka Lapikutest väljapoolt projekte, seega tegevust jagub. Korraldame ka iga aasta programmeerimisvõistlust ASI Karikas, kus on võimalik välja mõelda programmeerimisülesandeid.",
+          "Tarkvaratiimis õpid kasutama Githubi ja Giti. Saad kogeda, kuidas toimub tarkvara arendamine tiimiga, mis täiustab sinu tehnilisi oskuseid, kuid võib-olla veelgi tähtsamalt, sinu suhtlemisoskust."
+        ],
+        "links": [
+          { "label": "TipiLAN", "href": "https://tipilan.ee/" },
+          { "label": "ASI Karikas", "href": "https://asikarikas.ee/" }
+        ],
+        "tags": ["Git & koostöö", "Code review", "Päris projektid", "Hackathonid"],
+        "whatTitle": "Mida tehakse",
+        "what": [
+          "Arendatakse veebilehti ja rakendusi (nt TipiLAN)",
+          "Töötatakse välisprojektide ja tellimustega",
+          "Tehakse koodiülevaatusi ja arutatakse arhitektuuri",
+          "Arendatakse mikrokontrollerite ja mängude projekte"
+        ],
+        "eventsTitle": "Korduvad üritused",
+        "events": [
+          "Iganädalased arendussessioonid",
+          "Demoõhtud ja projektide esitlused"
+        ]
+      },
+      {
+        "title": "Helpdesk",
+        "short": "Aita abivajajaid välja nende tehnikaprobleemidega",
+        "about": [
+          "Helpdeski meeskonnaga ühinemine annab sulle võimaluse toimetada arvutite ning muu tehnikaga, nagu kõlarid või raadiod.",
+          "Helpdeski eesmärk on lahendada klientide nii arvutite kui ka muu tehnikaga seonduvaid probleeme (ja olgu mainitud, et seda kõike tudengisõbraliku hinnaga pealekauba). Suur osa tasust läheb ka tegijale, et rahakott nälga ei jääks.",
+          "Helpdeskiga seonduvalt toimub ka paar korda aastas Remondikohvik. See on kogukonna üritus, kus Tallinna elanikud saavad enda katkise tehnika meile tuua ja koos Lapikute Helpdeski ning ka muude abiliste juhendamisel selle ära parandada."
+        ],
+        "links": [
+          { "label": "Remondikohvik", "href": "https://remondikohvik.lapikud.ee/" }
+        ],
+        "tags": ["Diagnostika", "Riistvara", "IT-tugi", "Remondikohvik"],
+        "whatTitle": "Mida tehakse",
+        "what": [
+          "Diagnoositakse ja parandatakse arvuteid ja seadmeid",
+          "Installitakse ja seadistatakse operatsioonisüsteeme",
+          "Teostatakse riistvara hooldust (jootmine, puhastus)",
+          "Hallatakse IT-tuge ja kasutajate probleeme"
+        ],
+        "eventsTitle": "Korduvad üritused",
+        "events": [
+          "Ülespanekud linnaku peal",
+          "Remondikohvik – avalik remondiüritus"
+        ]
+      },
+      {
+        "title": "Kultuur",
+        "short": "Hoia üleval kogukonna tunnet ning õpi üritusi korraldama",
+        "about": [
+          "Kultuuritiim ühendab enda alla ürituste korraldamise ja turundustegevuse. Kultuuritiim vastutab selle eest, et Lapikute meel oleks lahutatud ja nädal sisustatud ning et peale ülikoolis veedetud pikka ja uusi teadmisi täis päeva saaks teistega koos mõnusalt aega veeta.",
+          "Lisaks tegeleb kultuuritiim ka mõne suurürituse turundamisega, olgu selleks siis programmeerimisvõistlus ASI Karikas või Helpdeski Remondikohvik. Muidugi ka Lapikute enda turundusega.",
+          "Saad õppida, kuidas kasutada Facebooki ja Instagrami ürituste turundamiseks ja Lapikute tegevuste kajastamiseks, kuidas luua silmajäävat plakatit/bannerit Canvas ja Figmas ning kuidas sponsoritega tegeleda."
+        ],
+        "links": [
+          { "label": "ASI Karikas", "href": "https://asikarikas.ee/" },
+          { "label": "Remondikohvik", "href": "https://remondikohvik.lapikud.ee/" }
+        ],
+        "tags": ["Ürituste korraldus", "Turundus", "Sotsiaalmeedia", "Figma & Canva"],
+        "whatTitle": "Mida tehakse",
+        "what": [
+          "Planeeritakse ja korraldatakse üritusi",
+          "Hallatakse turundust ja sotsiaalmeediat",
+          "Disainitakse visuaale ja materjale"
+        ],
+        "eventsTitle": "Näited üritustest",
+        "events": [
+          "LAN-id ja mänguõhtud",
+          "Filmi- ja seriaalide ühisvaatamised",
+          "Väljasõidud ja avastusretked",
+          "Temaatilised peod"
+        ]
+      }
+    ]
+  },
+  "join": {
+    "bgWord": "Liitu",
+    "kicker": "Liitumine",
+    "title": "Valmis liituma?",
+    "titleLine2": "Täida avaldus.",
+    "description": "Üheski tiimis pole varasemat kogemust vaja, oluline on soov õppida.",
+    "cta": "Täida avaldus →"
+  }
+}

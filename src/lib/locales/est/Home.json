@@ -1,0 +1,50 @@
+{
+	"hero": {
+		"imageAlt": "Lapikute avalehe taustapilt",
+		"logoAlt": "MTÜ Lapikud",
+		"description": "MTÜ Lapikud on Tallinna Tehnikaülikooli Tarkvaraarendusklubi, mis ühendab endisi ja praegusi IT-huvilisi tudengeid.",
+		"joinButton": "Liitu LAPikutega!"
+	},
+	"services": {
+		"student": {
+			"title": "Tudengile",
+			"description": "Tule arenda oma oskuseid ja saa ägedaid sõpru! Omanda praktilist kogemust reaalsetest projektidest.",
+			"imageAlt": "Lapikute liikmed halloweeni piraaditeemalisel peol",
+			"link": "Liitu meiega"
+		},
+		"helpdesk": {
+			"title": "Helpdesk",
+			"description": "HELPDESK on MTÜ Lapikute poolt pakutav arvutiabiteenus. Teenus on suunatud tudengitele, õppejõududele ning kõikidele huvilistele.",
+			"imageAlt": "Lapikud Helpdeski boksis",
+			"link": "Hinnad ja lahtiolekuajad"
+		},
+		"company": {
+			"title": "Ettevõttele",
+			"description": "Aitame sinu ideed ellu viia! Meie kogenud tudengid on valmis teie projekte realiseerima.",
+			"imageAlt": "Ettevõttele pilt",
+			"link": "Meie tööd"
+		}
+	},
+	"aboutSection": {
+		"title": "Meist",
+		"description": "Lapikute põhieesmärgiks on IT-huvilistele tudengitele erialase lisandväärtuse loomine. Kaasame tudengeid huvitavatesse projektidesse ning anname neile võimaluse midagi reaalset oma käega ära teha. Aktiivsetel tudengitel on võimalus saada meie juures nii esimene töökogemus, tööks vajalikud oskused kui ka kontaktid ja portfoolio, et hiljem praktikale või tööle kandideerida. Meie projektidest kooruvad välja huvitavad ja tarvilikud lõputööd ning meie liikmeskonnast on tulnud ka lõputöö juhendaja.",
+		"moreInfo": "Loe meie ajaloost",
+		"contact": "Kontakt",
+		"imageAlt": "Lapikute tudengid projekti kallal"
+	},
+	"whatWeDo": {
+		"title": "Keda ja kuidas kaasame",
+		"description": "Lapikud ei ole ainult IT-tudengite organisatsioon – püüame kaasata oma tegevusse ka teiste teaduskondade tudengeid. Näiteks sobiksid inseneeria tudengid hästi meie Helpdeski meeskonda või majandusteaduskonna tudengid tegelema meie projektides ärilise poolega või turundamisega.",
+		"moreInfo": "Vaata meie projekte",
+		"contact": "Liitu meiega",
+		"imageAlt": "Lapikud parandamas riistvara"
+	},
+	"calendar": {
+		"title": "Tulevased üritused",
+		"description": "Koolitused, töötoad ja muud Lapikute üritused, kuhu on kõik oodatud.",
+		"iframeTitle": "Lapikute ürituste kalender"
+	},
+	"partners": {
+		"title": "Koostööpartnerid"
+	}
+}

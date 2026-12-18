@@ -1,0 +1,20 @@
+{
+  "about": "Meist",
+  "aboutPages": {
+    "pohikiri": "Põhikiri",
+    "students": "Tudengile",
+    "members": "Liikmed",
+    "ajalugu": "Ajalugu",
+    "board": "Juhatus"
+  },
+  "events": "Üritused",
+  "eventsPages": {
+    "workshops": "Koolitused",
+    "tipilan": "TipiLAN",
+    "asi": "ASI Karikas",
+    "repair": "Remondikohvik"
+  },
+  "helpdesk": "Helpdesk",
+  "ourwork": "Ettevõttele",
+  "contact": "Kontakt"
+}
