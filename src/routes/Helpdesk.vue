@@ -77,10 +77,6 @@
   // Lapikud Facebook page
   const facebookUrl = "https://www.facebook.com/Lapikud";
 
-  const openFacebook = () => {
-    window.open(facebookUrl, "_blank", "noopener,noreferrer");
-  };
-
   // Coordinates for Akadeemia tee 5, 12616 Tallinn [longitude, latitude]
   const center = [24.66887400515207, 59.396427975093935];
   // Coordinates for Keemia bus stop [longitude, latitude]
@@ -395,7 +391,8 @@
       </Grid>
       <div class="flex justify-center">
         <Button
-          :onClick="openFacebook"
+          :href="facebookUrl"
+          external
           class="gap-2.5 border-transparent bg-black px-6 py-2.5 text-sm font-semibold text-white hover:opacity-90 md:text-base"
         >
           <span class="[&>svg]:size-4" aria-hidden="true"><Svg type="facebook" /></span>
