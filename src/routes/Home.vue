@@ -4,7 +4,6 @@
   import { computed, onMounted, ref } from 'vue';
 
   import IconArrowRight from "~icons/keyline-icons/arrow-right-duotone";
-  import IconArrowLeft from "~icons/keyline-icons/arrow-left-duotone";
 
   // Initialize composables
   const router = useRouter();
@@ -193,23 +192,19 @@
           </p>
         </div>
 
-        <div class="flex flex-col items-start gap-6">
+        <div class="flex flex-wrap items-center gap-3">
           <Button
-            class="rounded-md border-3 border-orange-500 bg-transparent px-10 py-2 transition-colors hover:bg-orange-500/10"
+            class="rounded-md border-3 border-orange-500 bg-orange-500 px-4 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300 max-sm:text-sm sm:px-6"
+            :onClick="() => router.navigate('#kontakt')"
+          >
+            {{ text.aboutSection?.contact || "Kontakt" }}
+          </Button>
+          <Button
+            class="rounded-md border-3 border-orange-500 bg-transparent px-4 py-2 transition-colors hover:bg-orange-500/10 max-sm:text-sm sm:px-6"
             :onClick="() => router.navigate('/ajalugu')"
           >
             {{ text.aboutSection?.moreInfo || "Loe meie ajaloost" }}
           </Button>
-
-          <div class="flex items-center gap-4">
-            <Button
-              class="border-orange-500 bg-orange-500 px-10 sm:px-20 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300"
-              :onClick="() => router.navigate('#kontakt')"
-            >
-              {{ text.aboutSection?.contact || "Kontakt" }}
-            </Button>
-            <IconArrowRight class="arrow-accent h-12 w-12 text-orange-500 md:h-14 md:w-14" />
-          </div>
         </div>
       </div>
     </div>
@@ -341,23 +336,19 @@
           </p>
         </div>
 
-        <div class="flex flex-col items-end gap-6">
+        <div class="flex flex-wrap items-center justify-end gap-3">
           <Button
-            class="rounded-md border-3 border-orange-500 bg-transparent px-10 py-2 transition-colors hover:bg-orange-500/10"
+            class="rounded-md border-3 border-orange-500 bg-transparent px-4 py-2 transition-colors hover:bg-orange-500/10 max-sm:text-sm sm:px-6"
             :onClick="() => router.navigate('/meietood')"
           >
             {{ text.whatWeDo?.moreInfo || "Vaata meie projekte" }}
           </Button>
-
-          <div class="flex items-center gap-4">
-            <IconArrowLeft class="arrow-accent h-12 w-12 text-orange-500 md:h-14 md:w-14" />
-            <Button
-              class="border-orange-500 bg-orange-500 px-10 sm:px-20 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300"
-              :onClick="() => router.navigate('/tudengile')"
-            >
-              {{ text.whatWeDo?.contact || "Kontakt" }}
-            </Button>
-          </div>
+          <Button
+            class="rounded-md border-3 border-orange-500 bg-orange-500 px-4 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300 max-sm:text-sm sm:px-6"
+            :onClick="() => router.navigate('/tudengile')"
+          >
+            {{ text.whatWeDo?.contact || "Kontakt" }}
+          </Button>
         </div>
       </div>
     </div>
@@ -441,11 +432,6 @@
 </template>
 
 <style scoped>
-  /* Heavier keyline for the large decorative arrows (replaces the old :strokeWidth="2.4") */
-  .arrow-accent :deep(path) {
-    stroke-width: 2.4;
-  }
-
   /* The whole card is a link: drop the global link underline and bold text */
   .service-card,
   .service-card:hover {
