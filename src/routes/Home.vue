@@ -1,7 +1,7 @@
 <script setup>
   import {Section, Stack, Grid, Center, Image, Svg, Button} from "../components/index.js";
-  import { useRouter, usePageText, useImage, useYaml } from "../lib/index.js";
-  import { onMounted, ref } from 'vue';
+  import { useRouter, usePageText, useImage, useYaml, currentLocale } from "../lib/index.js";
+  import { computed, onMounted, ref } from 'vue';
 
   import IconArrowRight from "~icons/keyline-icons/arrow-right-duotone";
   import IconArrowLeft from "~icons/keyline-icons/arrow-left-duotone";
@@ -25,6 +25,34 @@
     eas: "svg",
     hextech_logo: "svg",
   };
+
+  // Public events calendar (the members-only one lives on /kalender)
+  const PUBLIC_CALENDAR_ID = "eeaab57a44e9dccce67757d276b8f1e25d4785b69d4dd092b1237dd5571325e6@group.calendar.google.com";
+
+  const calendarReady = ref(false);
+
+  const publicCalendarUrl = computed(() => {
+    const params = new URLSearchParams({
+      src: PUBLIC_CALENDAR_ID,
+      ctz: "Europe/Tallinn",
+      mode: "MONTH",
+      showTitle: "0",
+      showPrint: "0",
+      showCalendars: "0",
+      showTz: "0",
+      wkst: "2",
+      hl: currentLocale.value,
+    });
+    return `https://calendar.google.com/calendar/embed?${params}`;
+  });
+
+  // Google's calendar embed is over a megabyte of scripts, so add it once the browser
+  // is idle (or after 2 s at the latest) instead of during the page's first load
+  onMounted(() => {
+    const showCalendar = () => { calendarReady.value = true; };
+    if (window.requestIdleCallback) window.requestIdleCallback(showCalendar, { timeout: 2000 });
+    else setTimeout(showCalendar, 1000);
+  });
 
   function getPartnerLogoPath(name) {
     if (!name) return "";
@@ -179,14 +207,14 @@
         <div class="flex flex-col items-start gap-6">
           <Button
             class="rounded-md border-3 border-orange-500 bg-transparent px-10 py-2 transition-colors hover:bg-orange-500/10"
-            :onClick="() => router.navigate('/lapikutest')"
+            :onClick="() => router.navigate('/ajalugu')"
           >
             {{ text.aboutSection?.moreInfo || "Rohkem infot" }}
           </Button>
 
           <div class="flex items-center gap-4">
             <Button
-              class="border-orange-500 bg-orange-500 px-20 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300"
+              class="border-orange-500 bg-orange-500 px-10 sm:px-20 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300"
               :onClick="() => router.navigate('#kontakt')"
             >
               {{ text.aboutSection?.contact || "Kontakt" }}
@@ -335,7 +363,7 @@
           <div class="flex items-center gap-4">
             <IconArrowLeft class="arrow-accent h-12 w-12 text-orange-500 md:h-14 md:w-14" />
             <Button
-              class="border-orange-500 bg-orange-500 px-20 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300"
+              class="border-orange-500 bg-orange-500 px-10 sm:px-20 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300"
               :onClick="() => router.navigate('/tudengile')"
             >
               {{ text.whatWeDo?.contact || "Kontakt" }}
@@ -347,10 +375,37 @@
   </Grid>
 </Section>
 
+<!-- Events calendar -->
+<Section id="uritused">
+  <div class="mb-10 text-center space-y-3">
+    <h2 class="text-3xl text-orange-500">
+      {{ text.calendar?.title || "Tulevased üritused" }}
+    </h2>
+    <p class="text-base mx-auto max-w-[60ch]">
+      {{ text.calendar?.description || "Koolitused, töötoad ja muud Lapikute üritused, kuhu on kõik oodatud." }}
+    </p>
+  </div>
+
+  <!-- On phones the month grid is kept 640px wide and scrolls sideways, so the days aren't squeezed -->
+  <div class="mx-auto w-full max-w-5xl overflow-x-auto overflow-y-hidden rounded-md border-3 border-orange-500 bg-white">
+    <iframe
+      v-if="calendarReady"
+      :src="publicCalendarUrl"
+      :title="text.calendar?.iframeTitle || 'Lapikute ürituste kalender'"
+      loading="lazy"
+      class="block h-[520px] w-full min-w-[640px] border-0 md:h-[760px]"
+    ></iframe>
+    <div v-else class="h-[520px] min-w-[640px] md:h-[760px]" aria-hidden="true"></div>
+  </div>
+</Section>
+
+<!-- Spacer-->
+<Section bg="bg-orange-500" class="h-3"/>
+
 <!-- Partners Section -->
 <Section>
   <div class="text-center mb-12">
-    <h2 class="text-3xl text-orange-500">
+    <h2 class="text-[clamp(1.25rem,6.5vw,1.875rem)] text-orange-500">
       {{ text.partners?.title || "Koostööpartnerid" }}
     </h2>
   </div>
@@ -390,10 +445,10 @@
       </template>
     </template>
   </Center>
-  <Center class="m-10">
+  <Center class="my-10 px-4">
     <Button
-      class="rounded-md border-orange-500 bg-transparent px-20 py-3 transition-colors hover:bg-orange-500/10"
-      :onClick="() => router.navigate('/partners')"
+      class="rounded-md border-orange-500 bg-transparent max-w-full whitespace-normal! px-6 sm:px-20 sm:whitespace-nowrap! py-3 text-center justify-center transition-colors hover:bg-orange-500/10"
+      :onClick="() => router.navigate('/meietood')"
     >
       {{ text.partners?.moreInfo || "Rohkem infot partnerluste kohta" }}
     </Button>

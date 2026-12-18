@@ -8,13 +8,25 @@
   import { onBeforeUnmount, onMounted, ref } from 'vue';
   import { useRouter, usePageText, useImage, useYaml } from "../lib/index.js";
 
-  import * as maplibregl from 'maplibre-gl';
-  import 'maplibre-gl/dist/maplibre-gl.css';
-  // Vite serves the worker as an asset; without this, maplibre resolves it
-  // relative to import.meta.url, which 404s under the dev optimizer
-  import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+  // maplibre (~1 MB) is loaded on demand when the map nears the viewport,
+  // so it doesn't block the rest of the page
+  let maplibrePromise;
+  function loadMaplibre() {
+    maplibrePromise ??= importMaplibre();
+    return maplibrePromise;
+  }
 
-  maplibregl.setWorkerUrl(maplibreWorkerUrl);
+  async function importMaplibre() {
+    const [maplibregl, { default: workerUrl }] = await Promise.all([
+      import('maplibre-gl'),
+      // Vite serves the worker as an asset; without this, maplibre resolves it
+      // relative to import.meta.url, which 404s under the dev optimizer
+      import('maplibre-gl/dist/maplibre-gl-worker.mjs?url'),
+      import('maplibre-gl/dist/maplibre-gl.css'),
+    ]);
+    maplibregl.setWorkerUrl(workerUrl);
+    return maplibregl;
+  }
   import IconClock from "~icons/keyline-icons/clock-duotone";
   import IconMapPin from "~icons/keyline-icons/map-pin-duotone";
   import IconScanSearch from "~icons/keyline-icons/scan-search-duotone";
@@ -97,11 +109,37 @@
   const pricingData = ref({ services: [] });
   const mapElement = ref(null);
   let map;
+  let mapObserver;
   let disposed = false;
   const text = usePageText("Helpdesk");
 
   onMounted(async () => {
+    if (mapElement.value) {
+      mapObserver = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        mapObserver.disconnect();
+        initMap();
+      }, { rootMargin: '1000px' });
+      mapObserver.observe(mapElement.value);
+      prefetchMaplibreWhenIdle();
+    }
     pricingData.value = await yaml.loadYaml('/_data/hinnakiri.yml', { services: [] });
+  });
+
+  // Download maplibre once the page has loaded and the browser is idle, so the
+  // map is usually ready by the time it scrolls into view, without delaying first paint
+  function prefetchMaplibreWhenIdle() {
+    const prefetch = () => {
+      if (disposed) return;
+      const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 200));
+      idle(() => { if (!disposed) loadMaplibre().catch(() => { maplibrePromise = undefined; }); }, { timeout: 2000 });
+    };
+    if (document.readyState === 'complete') prefetch();
+    else window.addEventListener('load', prefetch, { once: true });
+  }
+
+  async function initMap() {
+    const maplibregl = await loadMaplibre();
     if (disposed || !mapElement.value) return;
 
     map = new maplibregl.Map({
@@ -131,10 +169,11 @@
       marker.addEventListener('click', () => openDirections(coordinates[0], coordinates[1], type));
       new maplibregl.Marker({ element: marker }).setLngLat(coordinates).addTo(map);
     });
-  });
+  }
 
   onBeforeUnmount(() => {
     disposed = true;
+    mapObserver?.disconnect();
     map?.remove();
   });
 </script>
@@ -295,8 +334,8 @@
         <!-- Hours -->
         <div id="lahtiolekuajad" class="flex flex-col gap-3 scroll-mt-(--navbar-offset)">
           <div class="flex items-center gap-2.5">
-            <IconClock class="size-[22px] text-orange-500" aria-hidden="true" />
-            <h2 class="text-2xl font-light md:text-3xl">{{ text.hours?.title || '' }}</h2>
+            <IconClock class="size-[22px] shrink-0 text-orange-500" aria-hidden="true" />
+            <h2 class="text-xl font-light min-[360px]:text-2xl md:text-3xl">{{ text.hours?.title || '' }}</h2>
           </div>
           <p class="text-xl font-medium md:text-2xl">
             <template v-for="part in text.hours?.schedule || []" :key="part.emphasis">
@@ -311,8 +350,8 @@
         <!-- Address + buses -->
         <div class="flex flex-col gap-3">
           <div class="flex items-center gap-2.5">
-            <IconMapPin class="size-[22px] text-orange-500" aria-hidden="true" />
-            <h2 class="text-2xl font-light md:text-3xl">{{ text.location?.title || '' }}</h2>
+            <IconMapPin class="size-[22px] shrink-0 text-orange-500" aria-hidden="true" />
+            <h2 class="text-xl font-light min-[360px]:text-2xl md:text-3xl">{{ text.location?.title || '' }}</h2>
           </div>
           <p class="text-base font-bold md:text-lg">
             {{ text.location?.address || '' }}
