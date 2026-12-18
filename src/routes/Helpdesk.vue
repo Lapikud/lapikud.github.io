@@ -190,7 +190,9 @@
     </div>
     <div class="absolute inset-0 w-full h-full bg-black/60 z-10 pointer-events-none"></div>
     <div class="relative z-20 flex flex-col justify-center items-center min-h-[36vh] gap-6 py-10">
-      <img :src="helpdesk" :alt="text['hero']?.title || 'Helpdesk logo'" class="max-h-40 w-auto drop-shadow-xl" />
+      <h1>
+        <img :src="helpdesk" :alt="text['hero']?.title || 'Helpdesk'" class="max-h-40 w-auto drop-shadow-xl" />
+      </h1>
       <div class="flex flex-wrap items-center justify-center gap-3">
         <a
           href="#lahtiolekuajad"
