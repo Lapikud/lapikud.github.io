@@ -7,7 +7,6 @@ defineProps({ onClick: { type: Function, default: () => {} } });
 <button
   @click="onClick"
   v-bind="$attrs"
-  data-animation
   :class="['btn flex p-2.5', $attrs.class]"
 >
   <slot />

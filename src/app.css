@@ -205,11 +205,6 @@ h2 {
     transition: none !important;
     scroll-behavior: auto !important;
   }
-
-  /* Automatically apply final animation states */
-  [data-animation] { /* Everything with animation needs to be marked like this: <div class="fade-in" data-animation>Hello World</div> */
-    all: unset !important;
-  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
