@@ -104,7 +104,6 @@
   "cta": {
     "title": "Teeme koostööd?",
     "description": "Võta ühendust ja arutame, kuidas saame sinu ideed ellu viia!",
-    "emailButton": "Saada e-kiri",
-    "contactButton": "Kontaktandmed"
+    "emailButton": "Saada e-kiri"
   }
 }

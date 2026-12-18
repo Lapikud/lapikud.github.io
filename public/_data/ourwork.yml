@@ -5,6 +5,11 @@
   photos:
     - tipilan_2026_full.png
     - tipilan.png
+  # [width, height] of each featured photo, so the page can reserve space before
+  # they load (no layout shift). Update these when the featured photos change.
+  photo_sizes:
+    tipilan_2026_full.png: [2560, 6560]
+    tipilan.png: [1276, 581]
   url: http://tipilan.ee/
   description: Tipilan on Eesti suurim üliõpilaste korraldatav LAN-üritus. Lapikud tagas peale ürituse korraldamise ka ürituse IT-infrastruktuuri ja veebilehe toimimise.
 
@@ -37,13 +42,13 @@
 
 - title: Taksod.net Android äpp
   photo: taksod-net-android.jpg
-  url: https://play.google.com/store/apps/details?id=net.taksod.android
-  description: Androidi äpp, milles on võimalik taksofirma otsida ning läbi äpi kohe helistada ja takso tellida.
+  url:
+  description: Androidi äpp, milles oli võimalik taksofirma otsida ning läbi äpi kohe helistada ja takso tellida.
 
 - title: Taksod.net iOS äpp
   photo: taksod-net-ios.jpg
-  url:  https://itunes.apple.com/ee/app/taksod-net/id1230208509?mt=8
-  description: iOS äpp, milles on võimalik taksofirma otsida ning läbi äpi kohe helistada ja takso tellida.
+  url:
+  description: iOS äpp, milles oli võimalik taksofirma otsida ning läbi äpi kohe helistada ja takso tellida.
 
 - title: Osaluskogud Eestis
   photo: osaluskogud_eestis.jpg

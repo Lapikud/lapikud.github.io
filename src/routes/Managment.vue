@@ -60,6 +60,7 @@
               <IconMail class="size-[18px]" />{{ member.email }}
             </a>
             <a
+              v-if="member.phone"
               :href="`tel:${member.phone}`"
               class="text-base flex items-center gap-2 text-orange-500 hover:opacity-80 transition"
             >
