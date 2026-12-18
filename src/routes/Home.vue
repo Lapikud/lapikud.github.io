@@ -98,6 +98,8 @@
     <div class="relative z-20 flex min-h-screen w-full items-stretch py-8 md:py-12">
       <div class="flex w-full max-w-115 flex-col justify-end">
         <div class="flex flex-col items-start gap-5">
+          <!-- The hero shows no page title, so give search engines and screen readers one -->
+          <h1 class="sr-only">{{ text.hero?.logoAlt || "MTÜ Lapikud" }} – TalTechi tarkvaraarendusklubi</h1>
           <p class="terminal terminal-prompt cursor-blink text-sm text-white/85 drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] md:text-base" aria-hidden="true">whoami</p>
           <p class="w-full max-w-110 text-left text-lg leading-[165%] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] md:max-w-125 md:text-xl">
             {{ text.hero?.description || "MTÜ Lapikud on Tallinna Tehnikaülikooli Tarkvaraarendusklubi, mis ühendab endisi ja praegusi IT huvilisi tudengeid." }}
