@@ -55,7 +55,7 @@
   // Home page service cards; titles, texts and link labels come from Home.json.
   // On tablets the grid has two columns, so the "wide" card moves to the top and spans both.
   const services = [
-    { key: "student", dir: "tudengile", href: "/tudengile", image: "workshop", position: "object-[center_40%]", title: "Tudengile", link: "Liitu meiega" },
+    { key: "student", dir: "tudengile", href: "/tudengile", image: "student", position: "object-[center_45%]", title: "Tudengile", link: "Liitu meiega" },
     { key: "helpdesk", dir: "helpdesk", href: "/helpdesk", image: "event_1", position: "object-[center_30%]", title: "Helpdesk", link: "Hinnad ja lahtiolekuajad", wide: true },
     { key: "company", dir: "ettevottele", href: "/meietood", image: "company_temp", position: "object-[center_25%]", title: "Ettevõttele", link: "Meie tööd" },
   ];
