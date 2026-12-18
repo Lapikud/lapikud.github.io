@@ -1,7 +1,8 @@
 <script setup>
-import { onBeforeUnmount, onMounted, shallowRef, watch } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, shallowRef, watch } from 'vue';
 import { useRouter } from './useRouter.js';
-import { redirects, notFound } from '../../routes';
+import { notFound } from '../../routes';
+import { resolveRedirect, scrollToHash } from './redirect.js';
 
 const props = defineProps({ routes: { type: Object, required: true } });
 // Fires once the current route's component has resolved, so the layout can
@@ -9,23 +10,24 @@ const props = defineProps({ routes: { type: Object, required: true } });
 const emit = defineEmits(['ready']);
 const router = useRouter();
 
-// Follow legacy English route redirects and normalise the URL
+// Follow old-address redirects and normalise the URL
 function normalizePath(path) {
-  // Treat '/juhatus/' the same as '/juhatus'
-  const trimmed = path.length > 1 ? path.replace(/\/+$/, '') || '/' : path;
-  return redirects[trimmed] || trimmed;
+  return resolveRedirect(path).path;
 }
 
-function applyRedirect(path) {
-  const target = normalizePath(path);
-  if (target !== path) {
-    window.history.replaceState({}, '', target);
+// Keep ?query and #hash, so e.g. /student.html#tiimid still points to the section.
+// A redirect's own section (e.g. /contact -> /#kontakt) is used when the URL has none.
+function applyRedirect({ pathname, search, hash }) {
+  const { path: target, hash: targetHash } = resolveRedirect(pathname);
+  const newHash = hash || targetHash;
+  if (target !== pathname || newHash !== hash) {
+    window.history.replaceState({}, '', `${target}${search}${newHash}`);
   }
   return target;
 }
 
 const currentPath = shallowRef(
-  typeof window !== 'undefined' ? applyRedirect(window.location.pathname) : '/',
+  typeof window !== 'undefined' ? applyRedirect(window.location) : '/',
 );
 const CurrentComponent = shallowRef(null);
 let routeRequest = 0;
@@ -48,11 +50,18 @@ async function resolveCurrentComponent(path) {
       if (request === routeRequest) CurrentComponent.value = null;
     }
   }
-  if (request === routeRequest) emit('ready');
+  if (request !== routeRequest) return;
+  emit('ready');
+  // Wait until the new page (and the footer, which waits for 'ready') is drawn,
+  // then go to the #section in the URL
+  await nextTick();
+  if (request === routeRequest) scrollToHash(window.location.hash);
 }
 
 function navigate(url) {
-  url.pathname = normalizePath(url.pathname);
+  const { path, hash } = resolveRedirect(url.pathname);
+  url.pathname = path;
+  if (!url.hash) url.hash = hash;
   window.history.pushState({}, '', `${url.pathname}${url.search}${url.hash}`);
   window.scrollTo(0, 0);
   currentPath.value = url.pathname;
@@ -61,7 +70,7 @@ function navigate(url) {
 }
 
 const handlePopState = () => {
-  const newPath = applyRedirect(window.location.pathname);
+  const newPath = applyRedirect(window.location);
   currentPath.value = newPath;
   router.currentPath.value = newPath;
 };
