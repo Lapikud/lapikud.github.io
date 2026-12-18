@@ -35,7 +35,6 @@ function handleClick(event) {
   v-else
   @click="handleClick"
   v-bind="$attrs"
-  data-animation
   :class="['btn flex p-2.5', $attrs.class]"
 >
   <slot />
