@@ -5,15 +5,14 @@
     Image,
   } from "../components/index.js";
   import { computed, onMounted, ref } from 'vue';
-  import { useRouter, usePageText, useImage } from "../lib/index.js";
+  import { usePageText, useImage } from "../lib/index.js";
   import IconBraces from "~icons/keyline-icons/braces-duotone";
   import IconWrench from "~icons/keyline-icons/wrench-duotone";
   import IconMegaphone from "~icons/keyline-icons/megaphone-duotone";
 
-  const router = useRouter();
   const image = useImage();
   const text = usePageText("Student");
-  const joinFormUrl = "https://pilves.lapikud.ee/apps/forms/s/WXed8sbG2s45GMKGAiXCemgE";
+  const joinFormUrl = "https://pilves.lapikud.ee/apps/forms/s/kkS5RsdqL9M2JcGeMeep8gtR";
 
   const teamIcons = [IconBraces, IconWrench, IconMegaphone];
 
@@ -23,10 +22,6 @@
 
   const scrollToUnderHero = () => {
     document.getElementById("tiimid")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  const openJoinForm = () => {
-    window.open(joinFormUrl, "_blank", "noopener,noreferrer");
   };
 
   const teamSections = computed(() => (text.value.teams?.items || []).map((team, index) => ({
@@ -194,7 +189,7 @@
       </div>
 
       <div class="relative">
-        <Button :onClick="openJoinForm" class="border-transparent bg-black px-9 py-3 text-base font-semibold text-white hover:opacity-90">
+        <Button :href="joinFormUrl" external class="border-transparent bg-black px-9 py-3 text-base font-semibold text-white hover:opacity-90">
           {{ text.join?.cta || '' }}
         </Button>
       </div>

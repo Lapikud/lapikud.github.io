@@ -61,9 +61,6 @@
     el.src = image.getOptimisedImageFallback("ourwork-images", photo);
   }
 
-  function openCtaEmail() {
-    window.location.href = "mailto:lapikud@lapikud.ee";
-  }
 </script>
 
 <template>
@@ -111,7 +108,7 @@
           </template>
         </div>
 
-        <div class="flex h-full flex-1 flex-col justify-between gap-[clamp(0.75rem,2vw,1.5rem)] p-[clamp(1.5rem,3vw,2.5rem)]">
+        <div class="flex h-full flex-1 flex-col gap-[clamp(0.75rem,2vw,1.5rem)] p-[clamp(1.5rem,3vw,2.5rem)]">
           <div class="flex flex-col gap-[clamp(0.45rem,1vw,0.8rem)]">
             <h2 class="m-0 text-[clamp(1.45rem,2.7vw,2rem)] leading-[1.2] tracking-[-0.02em]">{{ projectTitle(featuredProject) }}</h2>
             <template v-if="projectDescription(featuredProject)">
@@ -123,7 +120,7 @@
               :href="featuredProject.url"
               target="_blank"
               rel="noopener noreferrer"
-              class="mt-auto inline-flex w-fit items-center gap-1.5 pt-1 font-semibold text-orange-500 hover:underline"
+              class="inline-flex w-fit items-center gap-1.5 pt-1 font-semibold text-orange-500 hover:underline"
             >
               {{ text.portfolio?.projectLink || "Vaata projekti" }}
               <IconExternalLink class="size-4" />
@@ -148,7 +145,7 @@
               </template>
             </div>
 
-            <div class="ourwork-card-content flex h-full flex-1 flex-col justify-between gap-[clamp(0.55rem,1vw,0.95rem)] px-5 pb-5 pt-1.5">
+            <div class="ourwork-card-content flex h-full flex-1 flex-col gap-[clamp(0.55rem,1vw,0.95rem)] px-5 pb-5 pt-1.5">
               <div class="flex flex-col gap-[clamp(0.4rem,0.9vw,0.75rem)]">
                 <h3 class="ourwork-card-title m-0 text-base leading-[1.2] tracking-[-0.02em]">{{ projectTitle(project) }}</h3>
                 <template v-if="projectDescription(project)">
@@ -161,7 +158,7 @@
                   :href="project.url"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="mt-auto inline-flex w-fit items-center gap-1.5 pt-1 font-semibold text-orange-500 hover:underline"
+                  class="inline-flex w-fit items-center gap-1.5 pt-1 font-semibold text-orange-500 hover:underline"
                 >
                   {{ text.portfolio?.projectLink || "Vaata projekti" }}
                   <IconExternalLink class="size-4" />
@@ -191,7 +188,7 @@
 
       <div class="flex flex-wrap items-center gap-3">
         <Button
-          :onClick="openCtaEmail"
+          href="mailto:lapikud@lapikud.ee"
           class="gap-2 rounded-none! border-gray-900! bg-gray-900 px-5.5 py-3 text-[0.83rem] font-semibold text-white transition-colors hover:border-gray-800 hover:bg-gray-800"
         >
           <IconMail class="size-4" aria-hidden="true" />

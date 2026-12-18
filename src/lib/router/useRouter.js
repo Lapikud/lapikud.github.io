@@ -1,5 +1,5 @@
 import { computed, onScopeDispose, ref } from 'vue';
-import { redirects } from '../../routes';
+import { resolveRedirect } from './redirect.js';
 
 /**
  * Vue composable for router functionality
@@ -39,7 +39,9 @@ export function useRouter() {
       return;
     }
 
-    url.pathname = redirects[url.pathname] || url.pathname;
+    const { path: target, hash } = resolveRedirect(url.pathname);
+    url.pathname = target;
+    if (!url.hash) url.hash = hash;
     commitNavigation(`${url.pathname}${url.search}${url.hash}`);
   }
 

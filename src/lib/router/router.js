@@ -1,4 +1,4 @@
-import { redirects } from '../../routes';
+import { resolveRedirect } from './redirect.js';
 
 /**
  * Navigate to a path (internal or external)
@@ -25,7 +25,9 @@ export function navigate(path, options = {}) {
             return;
         }
 
-        url.pathname = redirects[url.pathname] || url.pathname;
+        const { path: target, hash } = resolveRedirect(url.pathname);
+        url.pathname = target;
+        if (!url.hash) url.hash = hash;
         commitNavigation(`${url.pathname}${url.search}${url.hash}`);
     }
 }

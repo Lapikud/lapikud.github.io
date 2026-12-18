@@ -11,7 +11,7 @@
     name: { type: String, default: '' },
     items: { type: Array, default: () => [] },
     active: { type: Boolean, default: false }, // highlight the trigger when one of its routes is current
-    onSelect: { type: Function, default: () => {} }, // receives the clicked item
+    onSelect: { type: Function, default: () => {} }, // receives the clicked item and the click event
   });
 
   const isOpen = ref(false);
@@ -33,9 +33,9 @@
     if (key === 'Escape') close();
   }
 
-  function select(item) {
+  function select(item, event) {
     close();
-    props.onSelect(item);
+    props.onSelect(item, event);
   }
 
   const handleDocumentClick = (event) => {
@@ -69,19 +69,21 @@
       :class="{ 'dropdown-panel-open': isOpen }"
       ref="panelElement"
     >
-      <button
+      <a
         v-for="item in items"
         :key="item.href"
-        type="button"
+        :href="item.href"
+        :target="item.external ? '_blank' : undefined"
+        :rel="item.external ? 'noopener noreferrer' : undefined"
         class="dropdown-item"
         :class="{ 'dropdown-item-active': item.active }"
-        @click="select(item)"
+        @click="select(item, $event)"
       >
         <component :is="item.icon" v-if="item.icon" class="size-[18px]" aria-hidden="true" />
         <img v-else-if="item.img" :src="item.img" :class="item.imgClass" alt="" aria-hidden="true" />
         <span class="dropdown-item-label">{{ item.label }}</span>
         <IconExternalLink v-if="item.external" class="size-3.5" aria-hidden="true" />
-      </button>
+      </a>
     </div>
   </div>
 </template>
@@ -189,6 +191,7 @@
     color: var(--color-gray-900);
     font: inherit;
     text-align: left;
+    text-decoration: none;
     cursor: pointer;
     background: none;
     border: 0;

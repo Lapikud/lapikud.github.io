@@ -8,6 +8,7 @@ export { useYaml } from './useYaml.js';
 
 // Backwards compatibility exports from old utilities
 export { navigate, goBack, reload, getPath, getQuery } from './router/router.js';
+export { isPlainLeftClick, followLink } from './router/link.js';
 export { getLangText } from './langHelpers.js';
 export { loadYaml, preloadYaml } from './yaml.js';
 export {

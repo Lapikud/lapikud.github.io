@@ -1,13 +1,11 @@
 <script setup>
   import {Section, Stack, Grid, Center, Image, Svg, Button} from "../components/index.js";
-  import { useRouter, usePageText, useImage, useYaml, currentLocale } from "../lib/index.js";
+  import { followLink, usePageText, useImage, useYaml, currentLocale } from "../lib/index.js";
   import { computed, onMounted, ref } from 'vue';
 
   import IconArrowRight from "~icons/keyline-icons/arrow-right-duotone";
-  import IconArrowLeft from "~icons/keyline-icons/arrow-left-duotone";
 
   // Initialize composables
-  const router = useRouter();
   const image = useImage();
   const yaml = useYaml();
   
@@ -53,6 +51,14 @@
     if (window.requestIdleCallback) window.requestIdleCallback(showCalendar, { timeout: 2000 });
     else setTimeout(showCalendar, 1000);
   });
+
+  // Home page service cards; titles, texts and link labels come from Home.json.
+  // On tablets the grid has two columns, so the "wide" card moves to the top and spans both.
+  const services = [
+    { key: "student", dir: "tudengile", href: "/tudengile", image: "workshop", position: "object-[center_40%]", title: "Tudengile", link: "Liitu meiega" },
+    { key: "helpdesk", dir: "helpdesk", href: "/helpdesk", image: "event_1", position: "object-[center_30%]", title: "Helpdesk", link: "Hinnad ja lahtiolekuajad", wide: true },
+    { key: "company", dir: "ettevottele", href: "/meietood", image: "company_temp", position: "object-[center_25%]", title: "Ettevõttele", link: "Meie tööd" },
+  ];
 
   function getPartnerLogoPath(name) {
     if (!name) return "";
@@ -106,7 +112,7 @@
           </p>
           <Button
             class="rounded-lg border-orange-500 bg-orange-500 px-3 py-2 text-gray-900 transition-colors hover:border-orange-300 hover:bg-orange-300"
-            :onClick="() => router.navigate('/tudengile')"
+            href="/tudengile"
           >
             {{ text.hero?.joinButton || "Liitu LAPikutega!" }}
           </Button>
@@ -116,64 +122,45 @@
   </div>
 </Section>
 
-<!-- Second Section -->
-<Section class="relative overflow-hidden" id="services">
-  <div class="pointer-events-none absolute inset-x-0 left-1/2 top-15 z-0 w-screen -translate-x-1/2" aria-hidden="true">
-    <Svg
-      type="connector"
-      class="absolute left-0 w-[14vw] text-orange-500"
-    />
-    <Svg
-      type="mirrorH"
-      class="absolute right-0 w-[14vw] text-orange-500"
-    />
-  </div>
+<!-- Services: terminal-style cards, carrying on the hero's "whoami" prompt -->
+<Section id="services">
+  <p class="terminal terminal-prompt relative z-10 mb-8 text-sm text-gray-500 md:mb-10 md:text-base" aria-hidden="true">ls ~/lapikud</p>
 
-  <Grid :columns="2" :largeColumns="3" :mobileColumns="1" class="relative z-10 items-start mt-12 md:mt-20" gap="gap-12 md:gap-16 lg:gap-24">
-    <Center dir="col" class="w-full max-w-sm justify-start mx-auto">
-      <div class="w-[min(72vw,240px)] md:w-[min(26vw,280px)] lg:w-[min(23vw,300px)] aspect-square rounded-full overflow-hidden">
+  <Grid :columns="2" :largeColumns="3" :mobileColumns="1" class="relative z-10" gap="gap-6 lg:gap-8">
+    <a
+      v-for="service in services"
+      :key="service.key"
+      :href="service.href"
+      :class="['service-card group flex flex-col overflow-hidden rounded-lg border-2 border-gray-900 bg-gray-900 text-white no-underline transition-colors duration-200 hover:border-orange-500 focus-visible:border-orange-500', service.wide && 'md:order-first md:col-span-2 lg:order-none lg:col-span-1']"
+      @click="(event) => followLink(event, service.href)"
+    >
+      <div class="terminal flex items-center bg-gray-900 px-3 py-2.5 text-sm text-white/85" aria-hidden="true">
+        <span class="terminal-prompt service-cursor">{{ service.dir }}/</span>
+      </div>
+
+      <div class="aspect-[16/10] overflow-hidden bg-gray-900">
         <Image
-          :webpSrc="image.getOptimisedImagePath('home-page-images', 'student_temp', 'webp')"
-          :src="image.getOptimisedImageFallback('home-page-images', 'student_temp')"
-          :alt="text['services']?.student?.imageAlt || 'Tudengile Pilt'"
+          :webpSrc="image.getOptimisedImagePath('home-page-images', service.image, 'webp', '800')"
+          :src="image.getOptimisedImagePath('home-page-images', service.image, 'jpg', '800')"
+          :alt="text.services?.[service.key]?.imageAlt || service.title"
           objectFit="cover"
-          class="w-full h-full rounded-full object-[center_35%]"
-          pictureClass="block w-full h-full"
+          loading="lazy"
+          :class="['h-full w-full max-w-none! transition-transform duration-500 group-hover:scale-105', service.position]"
+          pictureClass="block h-full w-full"
         />
       </div>
-      <h3 class="w-full min-h-10 text-center text-2xl font-semibold flex items-center justify-center">{{ text.services?.student?.title || "Tudengile" }}</h3>
-      <p class="w-full max-w-[26ch] text-center text-base">{{ text.services?.student?.description || "Tule arenda oma oskuseid ja saa ägedaid sõpru! Omanda praktilist kogemust reaalsetest projektidest." }}</p>
-    </Center>
 
-    <Center dir="col" class="w-full max-w-sm justify-start mx-auto">
-      <div class="w-[min(72vw,240px)] md:w-[min(26vw,280px)] lg:w-[min(23vw,300px)] aspect-square rounded-full overflow-hidden">
-        <Image
-          :webpSrc="image.getOptimisedImagePath('home-page-images', 'event_1', 'webp')"
-          :src="image.getOptimisedImageFallback('home-page-images', 'event_1')"
-          :alt="text['services']?.helpdesk?.imageAlt || 'Helpdesk Pilt'"
-          objectFit="cover"
-          class="w-full h-full rounded-full object-[center_5%] scale-[1.15]"
-          pictureClass="block w-full h-full"
-        />
+      <!-- Text reads as the terminal's output, so the card stays one dark window -->
+      <div class="flex flex-1 flex-col gap-2 border-t-3 border-orange-500 px-5 pt-4 pb-5">
+        <h3 class="text-xl font-semibold text-white">{{ text.services?.[service.key]?.title || service.title }}</h3>
+        <p class="flex-1 text-sm leading-relaxed text-white/70 md:text-base">{{ text.services?.[service.key]?.description }}</p>
+        <span class="terminal mt-3 inline-flex items-center gap-2 text-sm text-orange-500">
+          <span aria-hidden="true">&gt;</span>
+          {{ text.services?.[service.key]?.link || service.link }}
+          <IconArrowRight class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+        </span>
       </div>
-      <h3 class="w-full min-h-10 text-center text-2xl font-semibold flex items-center justify-center">{{ text.services?.helpdesk?.title || "Helpdesk" }}</h3>
-      <p class="w-full max-w-[26ch] text-center text-base">{{ text.services?.helpdesk?.description || "HELPDESK on MTÜ Lapikute poolt pakutav arvutiabiteenus. Teenus on suunatud tudengitele, õppejõududele ning kõikidele huvilistele." }}</p>
-    </Center>
-
-    <Center dir="col" class="w-full max-w-sm justify-start mx-auto md:col-span-2 lg:col-span-1">
-      <div class="w-[min(72vw,240px)] md:w-[min(26vw,280px)] lg:w-[min(23vw,300px)] aspect-square rounded-full overflow-hidden">
-        <Image
-          :webpSrc="image.getOptimisedImagePath('home-page-images', 'company_temp', 'webp')"
-          :src="image.getOptimisedImageFallback('home-page-images', 'company_temp')"
-          :alt="text['services']?.company?.imageAlt || 'Ettevõttele Pilt'"
-          objectFit="cover"
-          class="w-full h-full rounded-full object-[center_25%]"
-          pictureClass="block w-full h-full"
-        />
-      </div>
-      <h3 class="w-full min-h-10 text-center text-2xl font-semibold flex items-center justify-center">{{ text.services?.company?.title || "Ettevõttele" }}</h3>
-      <p class="w-full max-w-[26ch] text-center text-base">{{ text.services?.company?.description || "Aitame sinu ideed ellu viia! Meie kogenud tudengid on valmis teie projekte realiseerima." }}</p>
-    </Center>
+    </a>
   </Grid>
 </Section>
 
@@ -206,23 +193,19 @@
           </p>
         </div>
 
-        <div class="flex flex-col items-start gap-6">
+        <div class="flex flex-wrap items-center gap-3">
           <Button
-            class="rounded-md border-3 border-orange-500 bg-transparent px-10 py-2 transition-colors hover:bg-orange-500/10"
-            :onClick="() => router.navigate('/ajalugu')"
+            class="rounded-md border-3 border-orange-500 bg-orange-500 px-4 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300 max-sm:text-sm sm:px-6"
+            href="#kontakt"
           >
-            {{ text.aboutSection?.moreInfo || "Rohkem infot" }}
+            {{ text.aboutSection?.contact || "Kontakt" }}
           </Button>
-
-          <div class="flex items-center gap-4">
-            <Button
-              class="border-orange-500 bg-orange-500 px-10 sm:px-20 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300"
-              :onClick="() => router.navigate('#kontakt')"
-            >
-              {{ text.aboutSection?.contact || "Kontakt" }}
-            </Button>
-            <IconArrowRight class="arrow-accent h-12 w-12 text-orange-500 md:h-14 md:w-14" />
-          </div>
+          <Button
+            class="rounded-md border-3 border-orange-500 bg-transparent px-4 py-2 transition-colors hover:bg-orange-500/10 max-sm:text-sm sm:px-6"
+            href="/ajalugu"
+          >
+            {{ text.aboutSection?.moreInfo || "Loe meie ajaloost" }}
+          </Button>
         </div>
       </div>
     </div>
@@ -354,23 +337,19 @@
           </p>
         </div>
 
-        <div class="flex flex-col items-end gap-6">
+        <div class="flex flex-wrap items-center justify-end gap-3">
           <Button
-            class="rounded-md border-3 border-orange-500 bg-transparent px-10 py-2 transition-colors hover:bg-orange-500/10"
-            :onClick="() => router.navigate('/meietood')"
+            class="rounded-md border-3 border-orange-500 bg-transparent px-4 py-2 transition-colors hover:bg-orange-500/10 max-sm:text-sm sm:px-6"
+            href="/meietood"
           >
-            {{ text.whatWeDo?.moreInfo || "Rohkem infot" }}
+            {{ text.whatWeDo?.moreInfo || "Vaata meie projekte" }}
           </Button>
-
-          <div class="flex items-center gap-4">
-            <IconArrowLeft class="arrow-accent h-12 w-12 text-orange-500 md:h-14 md:w-14" />
-            <Button
-              class="border-orange-500 bg-orange-500 px-10 sm:px-20 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300"
-              :onClick="() => router.navigate('/tudengile')"
-            >
-              {{ text.whatWeDo?.contact || "Kontakt" }}
-            </Button>
-          </div>
+          <Button
+            class="rounded-md border-3 border-orange-500 bg-orange-500 px-4 py-2 transition-colors hover:border-orange-300 hover:bg-orange-300 max-sm:text-sm sm:px-6"
+            href="/tudengile"
+          >
+            {{ text.whatWeDo?.contact || "Kontakt" }}
+          </Button>
         </div>
       </div>
     </div>
@@ -447,14 +426,6 @@
       </template>
     </template>
   </Center>
-  <Center class="my-10 px-4">
-    <Button
-      class="rounded-md border-orange-500 bg-transparent max-w-full whitespace-normal! px-6 sm:px-20 sm:whitespace-nowrap! py-3 text-center justify-center transition-colors hover:bg-orange-500/10"
-      :onClick="() => router.navigate('/meietood')"
-    >
-      {{ text.partners?.moreInfo || "Rohkem infot partnerluste kohta" }}
-    </Button>
-  </Center>
 </Section>
 
 <!-- Spacer-->
@@ -462,8 +433,32 @@
 </template>
 
 <style scoped>
-  /* Heavier keyline for the large decorative arrows (replaces the old :strokeWidth="2.4") */
-  .arrow-accent :deep(path) {
-    stroke-width: 2.4;
+  /* The whole card is a link: drop the global link underline and bold text */
+  .service-card,
+  .service-card:hover {
+    text-decoration: none;
+    font-weight: 400;
   }
+
+  /* The card's cursor only blinks while it is hovered or focused */
+  .service-card .service-cursor::after {
+    content: "";
+    display: inline-block;
+    width: 0.55em;
+    height: 1.05em;
+    margin-left: 0.2em;
+    vertical-align: -0.15em;
+    background: var(--color-orange-500);
+    opacity: 0;
+  }
+  .service-card:is(:hover, :focus-visible) .service-cursor::after {
+    animation: cursor-blink 1.1s steps(1) infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .service-card:is(:hover, :focus-visible) .service-cursor::after {
+      animation: none;
+      opacity: 1;
+    }
+  }
+
 </style>
