@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /striim
+Disallow: /kalender
+Disallow: /calendar
+
+Sitemap: https://www.lapikud.ee/sitemap.xml
