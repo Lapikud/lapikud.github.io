@@ -61,6 +61,14 @@
     { key: "company", dir: "ettevottele", href: "/meietood", image: "company_temp", position: "object-[center_25%]", title: "Ettevõttele", link: "Meie tööd" },
   ];
 
+  // Cards are real links: route a plain left click in the app, but leave Ctrl/Cmd/Shift/Alt
+  // clicks to the browser so they can still open the page in a new tab or window
+  function openService(event, href) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    router.navigate(href);
+  }
+
   function getPartnerLogoPath(name) {
     if (!name) return "";
     if (name.includes(".")) return `/assets/partners/${name}`;
@@ -131,7 +139,7 @@
       :key="service.key"
       :href="service.href"
       :class="['service-card group flex flex-col overflow-hidden rounded-lg border-2 border-gray-900 bg-gray-900 text-white no-underline transition-colors duration-200 hover:border-orange-500 focus-visible:border-orange-500', service.wide && 'md:order-first md:col-span-2 lg:order-none lg:col-span-1']"
-      @click.prevent="router.navigate(service.href)"
+      @click="(event) => openService(event, service.href)"
     >
       <div class="terminal flex items-center bg-gray-900 px-3 py-2.5 text-sm text-white/85" aria-hidden="true">
         <span class="terminal-prompt service-cursor">cd {{ service.dir }}/</span>
