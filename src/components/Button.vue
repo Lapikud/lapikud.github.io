@@ -27,7 +27,6 @@ function handleClick(event) {
   :rel="external ? 'noopener noreferrer' : undefined"
   @click="handleClick"
   v-bind="$attrs"
-  data-animation
   :class="['btn flex w-fit p-2.5', $attrs.class]"
 >
   <slot />
