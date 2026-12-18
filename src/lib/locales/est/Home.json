@@ -28,14 +28,14 @@
 	"aboutSection": {
 		"title": "Meist",
 		"description": "Lapikute põhieesmärgiks on IT-huvilistele tudengitele erialase lisandväärtuse loomine. Kaasame tudengeid huvitavatesse projektidesse ning anname neile võimaluse midagi reaalset oma käega ära teha. Aktiivsetel tudengitel on võimalus saada meie juures nii esimene töökogemus, tööks vajalikud oskused kui ka kontaktid ja portfoolio, et hiljem praktikale või tööle kandideerida. Meie projektidest kooruvad välja huvitavad ja tarvilikud lõputööd ning meie liikmeskonnast on tulnud ka lõputöö juhendaja.",
-		"moreInfo": "Rohkem infot",
+		"moreInfo": "Loe meie ajaloost",
 		"contact": "Kontakt",
 		"imageAlt": "Lapikute tudengid projekti kallal"
 	},
 	"whatWeDo": {
 		"title": "Keda ja kuidas kaasame",
 		"description": "Lapikud ei ole ainult IT-tudengite organisatsioon – püüame kaasata oma tegevusse ka teiste teaduskondade tudengeid. Näiteks sobiksid inseneeria tudengid hästi meie Helpdeski meeskonda või majandusteaduskonna tudengid tegelema meie projektides ärilise poolega või turundamisega.",
-		"moreInfo": "Rohkem infot",
+		"moreInfo": "Vaata meie projekte",
 		"contact": "Liitu meiega",
 		"imageAlt": "Lapikud parandamas riistvara"
 	},

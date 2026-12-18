@@ -198,7 +198,7 @@
             class="rounded-md border-3 border-orange-500 bg-transparent px-10 py-2 transition-colors hover:bg-orange-500/10"
             :onClick="() => router.navigate('/ajalugu')"
           >
-            {{ text.aboutSection?.moreInfo || "Rohkem infot" }}
+            {{ text.aboutSection?.moreInfo || "Loe meie ajaloost" }}
           </Button>
 
           <div class="flex items-center gap-4">
@@ -346,7 +346,7 @@
             class="rounded-md border-3 border-orange-500 bg-transparent px-10 py-2 transition-colors hover:bg-orange-500/10"
             :onClick="() => router.navigate('/meietood')"
           >
-            {{ text.whatWeDo?.moreInfo || "Rohkem infot" }}
+            {{ text.whatWeDo?.moreInfo || "Vaata meie projekte" }}
           </Button>
 
           <div class="flex items-center gap-4">
