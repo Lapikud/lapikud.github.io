@@ -36,6 +36,11 @@
 		"contact": "Liitu meiega",
 		"imageAlt": "Lapikud parandamas riistvara"
 	},
+	"calendar": {
+		"title": "Tulevased üritused",
+		"description": "Koolitused, töötoad ja muud Lapikute üritused, kuhu on kõik oodatud.",
+		"iframeTitle": "Lapikute ürituste kalender"
+	},
 	"partners": {
 		"title": "Koostööpartnerid",
 		"moreInfo": "Rohkem infot partnerluste kohta"
