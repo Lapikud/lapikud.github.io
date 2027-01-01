@@ -28,3 +28,13 @@
   url: https://taltech.ee/inseneriteaduskond
   additionalText:
 
+- name: Edunaut
+  image: edunaut_logo.svg
+  url: https://edunaut.ee/
+  additionalText:
+
+- name: A. Le Coq
+  image: alecoq_logo.svg
+  url: https://www.alecoq.ee/
+  additionalText:
+
