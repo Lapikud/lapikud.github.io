@@ -96,11 +96,13 @@ input[type="submit"] {
 }
 
 /* Headings use Syncopate, always bold: its regular weight is too thin to read.
+   Uppercase because its lowercase a, e, r etc. are just scaled-up lowercase shapes.
    This rule is outside Tailwind's layers, so it wins over font-light, font-medium etc. */
 h1,
 h2 {
   font-family: "Syncopate", "Lato", ui-sans-serif, system-ui, sans-serif;
   font-weight: 700;
+  text-transform: uppercase;
 }
 
 /* Orange text selection, matches the terminal cursor */
