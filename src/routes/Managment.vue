@@ -29,7 +29,7 @@
 <Section padding="large">
   <div class="mb-12 max-w-3xl">
     <p class="mb-3 text-xs font-semibold uppercase tracking-[0.13em] text-orange-500">{{ text.hero?.eyebrow || "Meist" }}</p>
-    <h1 class="mb-4 text-[clamp(2.5rem,6vw,4rem)] leading-tight font-medium text-black">{{ text.hero?.title || "Juhtkond" }}</h1>
+    <h1 class="mb-4 text-[clamp(2.2rem,6vw,4rem)] leading-tight font-medium text-black">{{ text.hero?.title || "Juhtkond" }}</h1>
     <p class="text-base leading-8 text-black/60">{{ text.hero?.intro || '' }}</p>
   </div>
 
