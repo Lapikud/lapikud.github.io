@@ -19,6 +19,7 @@ import IconTrophy from "~icons/keyline-icons/trophy-duotone";
 import IconCoffee from "~icons/keyline-icons/coffee-duotone";
 import IconGamepad from "~icons/keyline-icons/gamepad-duotone";
 import IconBug from "~icons/keyline-icons/bug-duotone";
+import IconLaptop from "~icons/keyline-icons/laptop-duotone";
 import IconFileText from "~icons/keyline-icons/file-text-duotone";
 
 const mobileMenuOpen = ref(false);
@@ -236,7 +237,7 @@ function handleResize() {
                             />
                         </a>
 
-                        <div class="ml-auto flex w-full items-center justify-end md:w-auto">
+                        <div class="ml-auto flex items-center justify-end">
                             <nav class="z-10 hidden items-center gap-1 justify-end text-lg md:flex">
                                 <Dropdown
                                     :name="text.about"
@@ -262,15 +263,6 @@ function handleResize() {
                                 </a>
 
                                 <a
-                                    href="/helpdesk"
-                                    class="nav-link"
-                                    :class="{ 'nav-link-active': isCurrent('/helpdesk') }"
-                                    @click="handleNavigation($event, '/helpdesk')"
-                                >
-                                    {{ text.helpdesk }}
-                                </a>
-
-                                <a
                                     href="#kontakt"
                                     class="nav-link"
                                     :class="{ 'nav-link-active': isCurrent('/kontakt') || isCurrent('/contact') }"
@@ -279,6 +271,18 @@ function handleResize() {
                                     {{ text.contact }}
                                 </a>
                             </nav>
+
+                            <!-- Helpdesk clients often need only this page, so it stands out from the
+                                 other links; on mobile it is the first item of the menu instead -->
+                            <a
+                                href="/helpdesk"
+                                class="nav-helpdesk desktop-only"
+                                :class="{ 'nav-helpdesk-active': isCurrent('/helpdesk') }"
+                                :aria-current="isCurrent('/helpdesk') ? 'page' : undefined"
+                                @click="handleNavigation($event, '/helpdesk')"
+                            >
+                                {{ text.helpdesk }}
+                            </a>
 
                             <button
                                 type="button"
@@ -302,6 +306,19 @@ function handleResize() {
                 :class="isClosing ? 'menu-panel-closing' : 'menu-panel-opening'"
             >
                 <Stack gap="gap-1" class="px-1 pt-2">
+                    <!-- Helpdesk first, for clients who only need that -->
+                    <a
+                        href="/helpdesk"
+                        class="menu-item menu-row menu-row-helpdesk"
+                        :class="{ 'menu-row-active': isCurrent('/helpdesk') }"
+                        :aria-current="isCurrent('/helpdesk') ? 'page' : undefined"
+                        style="animation-delay: 0ms"
+                        @click="handleNavigation($event, '/helpdesk')"
+                    >
+                        <IconLaptop class="size-5" aria-hidden="true" />
+                        {{ text.helpdesk }}
+                    </a>
+
                     <!-- About Section -->
                     <h3
                         class="menu-item menu-category px-3 pb-1 pt-2 text-sm font-bold tracking-widest uppercase text-orange-500"
@@ -427,19 +444,10 @@ function handleResize() {
                         {{ text.ourwork }}
                     </a>
                     <a
-                        href="/helpdesk"
-                        class="menu-item menu-row"
-                        :class="{ 'menu-row-active': isCurrent('/helpdesk') }"
-                        style="animation-delay: 550ms"
-                        @click="handleNavigation($event, '/helpdesk')"
-                    >
-                        {{ text.helpdesk }}
-                    </a>
-                    <a
                         href="#kontakt"
                         class="menu-item menu-row"
                         :class="{ 'menu-row-active': isCurrent('/kontakt') || isCurrent('/contact') }"
-                        style="animation-delay: 600ms"
+                        style="animation-delay: 550ms"
                         @click="handleNavigation($event, '#kontakt')"
                     >
                         {{ text.contact }}
@@ -517,9 +525,40 @@ function handleResize() {
     transform: scaleX(1);
   }
 
+  /* Helpdesk button: set apart by a neutral outline, since orange marks the current page */
+  .nav-helpdesk {
+    flex-shrink: 0;
+    margin-left: 0.5rem;
+    padding: 0.375rem 1rem;
+    border: 1px solid rgb(255 255 255 / 0.4);
+    border-radius: 9999px;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 200ms ease, border-color 200ms ease, background-color 200ms ease;
+  }
+
+  .nav-helpdesk:hover {
+    border-color: #fff;
+    background: rgb(255 255 255 / 0.05);
+    text-decoration: none;
+  }
+
+  .nav-helpdesk:focus-visible {
+    outline: 2px solid var(--color-orange-500);
+    outline-offset: 2px;
+  }
+
+  .nav-helpdesk-active,
+  .nav-helpdesk-active:hover {
+    border-color: var(--color-orange-500);
+    color: var(--color-orange-500);
+  }
+
   /* Mobile menu toggle — visibility handled by the .mobile-only helper */
   .mobile-menu-toggle {
-    margin-left: auto;
+    margin-left: 0.25rem;
     padding: 0.5rem;
     color: #fff;
     background: none;
@@ -604,6 +643,13 @@ function handleResize() {
     transition: background-color 150ms ease, color 150ms ease;
   }
 
+  /* Helpdesk row: same neutral outline as its desktop button */
+  .menu-row-helpdesk {
+    border: 1px solid rgb(255 255 255 / 0.4);
+    color: #fff;
+    font-weight: 700;
+  }
+
   .menu-row:hover {
     background: rgb(255 255 255 / 0.05);
     color: var(--color-orange-500);
@@ -616,6 +662,7 @@ function handleResize() {
 
   .menu-row-active {
     background: rgb(255 255 255 / 0.05);
+    border-color: var(--color-orange-500);
     color: var(--color-orange-500);
   }
 
